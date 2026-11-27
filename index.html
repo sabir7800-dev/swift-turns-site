@@ -19,12 +19,7 @@
     <meta name="twitter:description" content="Airbnb turnovers, end of tenancy, deep cleans and housekeeping across North & North West London. DBS-checked team, eco-friendly product options available on request." />
     <meta name="twitter:image" content="https://swiftturnoverltd.co.uk/assets/images/swift-logo.png" />
     <link rel="canonical" href="https://swiftturnoverltd.co.uk/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/assets/js/consent.js"></script>
     <link rel="stylesheet" href="/assets/css/styles.css" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icons/favicon-32.png" />
@@ -34,7 +29,7 @@
   <body>
     <header class="topbar wrapper">
       <div class="brand" aria-label="Swift Turnover Ltd home">
-        <img src="/assets/images/swift-logo.png" alt="Swift Turnover Ltd logo" class="brand-icon" />
+        <img src="/assets/images/swift-logo.webp" alt="Swift Turnover Ltd logo" class="brand-icon" width="40" height="44" />
         <div class="brand-copy">
           <strong>Swift Turnover Ltd</strong>
           <span>Property care & cleaning</span>
@@ -90,7 +85,7 @@
                   <p>See our prices <a href="/#pricing">here</a>, then send the form below or message us on WhatsApp.</p>
                 </noscript>
               </div>
-              <a class="button button-whatsapp checker-whatsapp" href="https://wa.me/447498906097" target="_blank" rel="noopener">Or chat on WhatsApp</a>
+              <a class="button button-whatsapp checker-whatsapp" href="https://wa.me/447498906097" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#whatsapp"></use></svg> Or chat on WhatsApp</a>
             </div>
 
             <form class="booking-form quote-form" name="quote-form" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
@@ -181,8 +176,8 @@
         </div>
 
         <div class="services-grid">
-          <article class="service-card tilt-card">
-            <div class="icon">🏠</div>
+          <article class="service-card">
+            <div class="icon"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#home"></use></svg></div>
             <h3>Home Cleaning</h3>
             <p>Regular maintenance, refresh cleans, and deep cleaning for busy households and family homes.</p>
             <ul>
@@ -192,8 +187,8 @@
             </ul>
           </article>
 
-          <article class="service-card tilt-card">
-            <div class="icon">✨</div>
+          <article class="service-card">
+            <div class="icon"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#sparkle"></use></svg></div>
             <h3>Airbnb & Short Stay Turnovers</h3>
             <p>Fast, hotel-standard resets that keep listings guest-ready between bookings and check-ins.</p>
             <ul>
@@ -203,8 +198,8 @@
             </ul>
           </article>
 
-          <article class="service-card tilt-card">
-            <div class="icon">🧼</div>
+          <article class="service-card">
+            <div class="icon"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#spray"></use></svg></div>
             <h3>Deep Cleaning</h3>
             <p>Targeted cleaning for seasonal resets, post-renovation refreshes, and comprehensive upkeep.</p>
             <ul>
@@ -214,8 +209,8 @@
             </ul>
           </article>
 
-          <article class="service-card tilt-card">
-            <div class="icon">🏢</div>
+          <article class="service-card">
+            <div class="icon"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#building"></use></svg></div>
             <h3>Office & Commercial Care</h3>
             <p>Clean, productive workspaces with a professional touch that supports the team and visitors.</p>
             <ul>
@@ -225,8 +220,8 @@
             </ul>
           </article>
 
-          <article class="service-card tilt-card">
-            <div class="icon">🔄</div>
+          <article class="service-card">
+            <div class="icon"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#key"></use></svg></div>
             <h3>End of Tenancy &amp; Move In / Out</h3>
             <p>Leave your property ready for the next chapter with a practical, polished final presentation.</p>
             <ul>
@@ -238,7 +233,7 @@
         </div>
       </section>
 
-      <section id="pricing" class="section pricing-wrapper wrapper reveal">
+      <section id="pricing" class="section wrapper pricing-wrapper reveal">
         <div class="section-heading centered">
           <p class="eyebrow">Pricing</p>
           <h2>Flat prices, by property size.</h2>
@@ -247,22 +242,22 @@
 
         <div class="trust-strip">
           <div class="trust-item">
-            <div class="trust-icon">📸</div>
+            <div class="trust-icon"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#camera"></use></svg></div>
             <h3>Photo-verified</h3>
             <p>A timestamped photo set after every clean, plus immediate flagging of any damage or missing items — so you hear it from us before you hear it from a guest.</p>
           </div>
           <div class="trust-item">
-            <div class="trust-icon">🛡️</div>
+            <div class="trust-icon"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#shield"></use></svg></div>
             <h3>DBS-checked</h3>
             <p>DBS-checked cleaning team</p>
           </div>
           <div class="trust-item">
-            <div class="trust-icon">⚡</div>
+            <div class="trust-icon"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#clock"></use></svg></div>
             <h3>Fast booking</h3>
             <p>Same-week availability. Same-day turnovers on request.</p>
           </div>
           <div class="trust-item">
-            <div class="trust-icon">🌿</div>
+            <div class="trust-icon"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#leaf"></use></svg></div>
             <h3>Eco-friendly options</h3>
             <p>Eco-friendly product options available on request</p>
           </div>
@@ -388,7 +383,7 @@
         </div>
 
         <div class="guarantee-banner">
-          <span class="guarantee-icon">🤝</span>
+          <span class="guarantee-icon"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#refresh"></use></svg></span>
           <p><strong>Our guarantee:</strong> Missed something? Tell us within 24 hours and we'll come back and re-clean those areas free.</p>
         </div>
       </section>
@@ -425,10 +420,10 @@
             <h2>Clean spaces that feel polished, premium, and welcoming.</h2>
           </div>
           <div class="feature-list">
-            <div><strong>✔</strong> Reliable and punctual teams</div>
-            <div><strong>✔</strong> Detail-led cleaning standards</div>
-            <div><strong>✔</strong> Flexible options for homes and rentals</div>
-            <div><strong>✔</strong> Friendly, professional communication</div>
+            <div><strong><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#check"></use></svg></strong> Reliable and punctual teams</div>
+            <div><strong><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#check"></use></svg></strong> Detail-led cleaning standards</div>
+            <div><strong><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#check"></use></svg></strong> Flexible options for homes and rentals</div>
+            <div><strong><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#check"></use></svg></strong> Friendly, professional communication</div>
           </div>
         </div>
       </section>
@@ -477,7 +472,7 @@
         <div class="contact-panel">
           <div class="contact-info">
             <p class="contact-copy">Message us on WhatsApp for the fastest response, or send an email if that's easier — either way, we'll come back to you the same day.</p>
-            <a class="button button-primary large" href="https://wa.me/447498906097" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+            <a class="button button-primary large" href="https://wa.me/447498906097" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#whatsapp"></use></svg> Chat on WhatsApp</a>
             <a class="contact-email-link" href="mailto:swiftturnoverltd@gmail.com">swiftturnoverltd@gmail.com</a>
             <a class="contact-email-link" href="tel:03330540769">Call us: 0333 054 0769</a>
           </div>
@@ -506,9 +501,10 @@
       </nav>
     </footer>
 
-    <a class="whatsapp-float" href="https://wa.me/447498906097" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor"><path d="M16.04 3C9.39 3 4 8.37 4 15c0 2.12.56 4.18 1.62 6L4 29l8.2-2.15A12.1 12.1 0 0 0 16.04 27C22.68 27 28 21.63 28 15S22.68 3 16.04 3zm0 21.8c-1.8 0-3.56-.48-5.1-1.4l-.37-.22-4.86 1.27 1.3-4.73-.24-.38A9.7 9.7 0 0 1 5.3 15c0-5.91 4.82-10.7 10.74-10.7 5.9 0 10.66 4.79 10.66 10.7 0 5.92-4.77 9.8-10.66 9.8zm5.86-7.33c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.01 1.26-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.53-.72-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.44 5.47 4.83.76.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>
-    </a>
+    <nav class="mobile-bar" aria-label="Quick actions">
+      <a class="button button-primary" href="#book">Get price</a>
+      <a class="button button-whatsapp" href="https://wa.me/447498906097" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#whatsapp"></use></svg> WhatsApp</a>
+    </nav>
 
     <script src="/assets/js/prices.js"></script>
     <script src="/assets/js/main.js"></script>

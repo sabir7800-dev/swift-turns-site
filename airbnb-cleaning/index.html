@@ -13,12 +13,7 @@
     <meta property="og:url" content="https://swiftturnoverltd.co.uk/airbnb-cleaning/" />
     <meta property="og:image" content="https://swiftturnoverltd.co.uk/assets/images/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/assets/js/consent.js"></script>
     <link rel="stylesheet" href="/assets/css/styles.css" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icons/favicon-32.png" />
@@ -28,7 +23,7 @@
   <body class="landing" data-service="turnover">
     <header class="topbar topbar-minimal wrapper">
       <a class="brand" aria-label="Swift Turnover Ltd home" href="/">
-        <img src="/assets/images/swift-logo.png" alt="Swift Turnover Ltd logo" class="brand-icon" width="40" height="44" />
+        <img src="/assets/images/swift-logo.webp" alt="Swift Turnover Ltd logo" class="brand-icon" width="40" height="44" />
         <div class="brand-copy">
           <strong>Swift Turnover Ltd</strong>
           <span>Property care &amp; cleaning</span>
@@ -36,7 +31,7 @@
       </a>
       <div class="topbar-actions">
         <a class="topbar-phone" href="tel:03330540769">0333 054 0769</a>
-        <a class="button button-whatsapp small" href="https://wa.me/447498906097" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="button button-whatsapp small" href="https://wa.me/447498906097" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#whatsapp"></use></svg> WhatsApp</a>
       </div>
     </header>
 
@@ -63,7 +58,7 @@
                   <p>See our prices <a href="/#pricing">here</a>, then send the form below or message us on WhatsApp.</p>
                 </noscript>
               </div>
-              <a class="button button-whatsapp checker-whatsapp" href="https://wa.me/447498906097" target="_blank" rel="noopener">Or chat on WhatsApp</a>
+              <a class="button button-whatsapp checker-whatsapp" href="https://wa.me/447498906097" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#whatsapp"></use></svg> Or chat on WhatsApp</a>
             </div>
 
             <form class="booking-form quote-form" name="quote-form" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
@@ -253,7 +248,7 @@
           <p>North &amp; North West London, based in Haringey and Brent. Same-week availability. Same-day turnovers on request.</p>
           <div class="cta-row">
             <a class="button button-primary large" href="#book">Get your price</a>
-            <a class="button button-whatsapp large" href="https://wa.me/447498906097" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a class="button button-whatsapp large" href="https://wa.me/447498906097" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#whatsapp"></use></svg> Chat on WhatsApp</a>
           </div>
         </div>
       </section>
@@ -273,6 +268,11 @@
         <button type="button" class="link-button js-cookie-settings">Cookie settings</button>
       </nav>
     </footer>
+
+    <nav class="mobile-bar" aria-label="Quick actions">
+      <a class="button button-primary" href="#book">Get price</a>
+      <a class="button button-whatsapp" href="https://wa.me/447498906097" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#whatsapp"></use></svg> WhatsApp</a>
+    </nav>
 
     <script src="/assets/js/prices.js"></script>
     <script src="/assets/js/main.js"></script>
