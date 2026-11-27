@@ -390,31 +390,6 @@ a {
   bottom: 70px;
 }
 
-.floating-tag {
-  position: absolute;
-  padding: 12px 16px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.68);
-  border: 1px solid rgba(29, 40, 42, 0.08);
-  box-shadow: 0 18px 30px rgba(26, 32, 34, 0.08);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.tag-one {
-  right: 0;
-  top: 120px;
-}
-
-.tag-three {
-  right: 4px;
-  bottom: 36px;
-  background: linear-gradient(135deg, rgba(61, 122, 99, 0.92), rgba(61, 122, 99, 0.78));
-  color: #f8f4ef;
-  border-color: rgba(61, 122, 99, 0.4);
-}
-
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -971,7 +946,68 @@ a {
 }
 
 .site-footer .footer-links {
+  display: flex;
   flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.link-button:hover,
+.site-footer .footer-links a:hover {
+  color: var(--text);
+}
+
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 16px 24px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #1f2b2f;
+  color: #f5efe8;
+  box-shadow: 0 18px 40px rgba(17, 22, 25, 0.28);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner p {
+  margin: 0;
+}
+
+.cookie-banner a {
+  color: #f5efe8;
+  text-decoration: underline;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cookie-banner .button {
+  min-height: 44px;
+  background: #f5efe8;
+  color: #1f2b2f;
 }
 
 .whatsapp-float {
@@ -1197,6 +1233,15 @@ a {
     justify-content: center;
   }
 
+  .cookie-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cookie-banner-actions .button {
+    flex: 1;
+  }
+
   .dashboard-card {
     transform: rotateX(10deg) rotateY(-10deg) scale(0.96);
   }
@@ -1226,8 +1271,3 @@ a {
   }
 }
 
-@media (max-width: 600px) {
-  .floating-tag {
-    display: none;
-  }
-}
