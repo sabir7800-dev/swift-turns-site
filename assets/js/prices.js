@@ -33,9 +33,9 @@ window.SWIFT_PRICES = {
       unit: 'per clean',
       sizes: { studio: 160, '1-bed': 190, '2-bed': 245, '3-bed': 310, '4-bed': 380 },
       bathrooms: true,
-      extras: ['oven', 'windows', 'sameDay'],
+      extras: ['windows', 'sameDay'],
       includes: [
-        'Fridge and inside cupboards included',
+        'Oven, fridge and inside cupboards cleaned',
         'Full room-by-room reset',
         'Floors, appliances and fixtures',
         'Photo report when we finish',
