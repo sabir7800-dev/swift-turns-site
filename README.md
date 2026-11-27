@@ -1,57 +1,80 @@
 # Swift Turnover Ltd website
 
-Marketing site for Swift Turnover Ltd, a cleaning company covering North & North West London
-(Airbnb turnovers, deep cleans, end of tenancy, regular housekeeping).
+Marketing site for Swift Turnover Ltd, a cleaning company covering North & North West London, based
+in Haringey and Brent (Airbnb turnovers, end of tenancy, deep cleans, regular cleaning and housekeepers).
 
 Live at https://swiftturnoverltd.co.uk/
 
-Plain static HTML, CSS and JavaScript: no build step, no dependencies.
+Plain static HTML, CSS and JavaScript: no build step, no frameworks, no dependencies.
 
 ## Folder layout
 
 ```
-index.html          Home page (services, pricing, FAQ, booking form)
-privacy.html        Privacy notice
-thank-you.html      Shown after the booking form is sent
+index.html                       Home page (price checker, services, prices, FAQ)
+airbnb-cleaning/index.html       Ad landing page: Airbnb / short-let turnovers
+end-of-tenancy-cleaning/index.html
+regular-cleaning/index.html      Includes the housekeeper service
+deep-cleaning/index.html
+about.html, privacy.html, terms.html
+thank-you.html                   Shown after a booking request (noindex; counts as the conversion)
+favicon.ico
 assets/
-  css/styles.css    All styles
-  js/main.js        Footer year, scroll reveal, card tilt, "Book this clean" service preselect
-  images/           Logo
-  images/icons/     Favicons and Apple touch icon
-_headers            Netlify security headers
-_redirects          Netlify redirects (old swiftturns.co.uk domain, old /logo.png path)
-robots.txt
-sitemap.xml
+  css/styles.css                 All styles
+  js/prices.js                   EVERY PRICE ON THE SITE (see below)
+  js/checker.js                  Price checker and booking form wiring
+  js/consent.js                  Cookie banner + Google Consent Mode v2 defaults
+  js/tracking.js                 Google tag hooks (off until you add your tag ID)
+  js/main.js                     Footer year, prices into the page, scroll reveal
+  fonts/                         Self-hosted Inter (SIL Open Font License, see OFL.txt)
+  images/                        Logo (WebP for the page, PNG for sharing), og-image.jpg, icons.svg
+  images/icons/                  Favicons and Apple touch icon
+tools/sync-prices.mjs            Copies prices.js into the HTML and structured data
+_headers                         Netlify security headers (incl. Content-Security-Policy)
+_redirects                       Old domain, old logo path, root icon paths
+robots.txt, sitemap.xml
 ```
 
-## Preview locally
+## Changing prices
 
-From this folder:
+1. Edit `assets/js/prices.js`. It's the only place prices live.
+2. Run `node tools/sync-prices.mjs` from this folder.
+
+The pages and price checker read `prices.js` in the browser, so they always show the new prices.
+Step 2 updates the copies baked into the HTML (what Google and visitors without JavaScript see),
+the "from £N" in landing page titles and descriptions, and the business structured data.
+
+## Preview locally
 
 ```
 python3 -m http.server 8090
 ```
 
-Then open http://localhost:8090/
-
-Pages use root-relative paths (`/assets/...`), so open them through a local server rather than
-double-clicking the HTML file. `_headers` and `_redirects` only take effect on Netlify.
+Then open http://localhost:8090/. `_headers` and `_redirects` only take effect on Netlify.
 
 ## Deploying
 
-The site is hosted on Netlify and linked to the GitHub repo `sabir7800-dev/swift-turns-site`.
-Every push to the `main` branch deploys automatically. Work on another branch and merge to `main`
-when it's ready to go live.
-
-The publish directory is the repo root, so every file here is public. Don't add drafts or old
-copies to this folder.
+Hosted on Netlify, linked to the GitHub repo `sabir7800-dev/swift-turns-site`. Every push to `main`
+deploys automatically. The publish directory is the repo root, so every file here is public: don't
+add drafts or old copies. Test risky changes on a Netlify Deploy Preview (open a pull request) first.
 
 ## Booking form
 
-The form in `index.html` uses Netlify Forms (`data-netlify="true"`, `netlify-honeypot="bot-field"`).
-Submissions appear under **Forms** in the Netlify dashboard. Email alerts are set up in
-Forms → Settings & usage → Form notifications. After a successful submission Netlify sends the
-visitor to `/thank-you.html`.
+Every page with a price checker has the same Netlify form (`name="quote-form"`, honeypot and
+reCAPTCHA). Hidden fields carry the service, size, extras and price shown. Submissions appear under
+**Forms** in Netlify; email alerts are in Forms → Settings & usage → Form notifications. Keep the
+fields identical on every page, or Netlify may drop the ones it didn't detect.
 
-If you rename the form or its fields, keep the hidden `form-name` input in sync with the form's
-`name` attribute, or Netlify will stop recording submissions.
+## Tracking (Google Ads)
+
+1. Open `assets/js/tracking.js` and paste your Google tag ID into `GOOGLE_TAG_ID`, and your booking
+   conversion label into `BOOKING_CONVERSION_LABEL`.
+2. Nothing loads until the ID is set, and cookies stay off until a visitor clicks Accept.
+
+Events sent: `call_click`, `whatsapp_click`, `price_viewed` (service and size) and
+`booking_submitted` plus the conversion on `thank-you.html`. With consent, the email and phone from
+the form are passed for enhanced conversions.
+
+## Landing pages
+
+The four landing pages share one layout (minimal header, price checker pre-set to the service).
+If you change the shared parts (header, footer, booking form), change all four plus the home page.

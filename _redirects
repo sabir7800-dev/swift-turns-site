@@ -3,3 +3,7 @@ http://swiftturns.co.uk/*   https://swiftturnoverltd.co.uk/:splat  301!
 
 # Old logo address (used by earlier social share previews)
 /logo.png  /assets/images/swift-logo.png  301
+
+# Browsers and iOS ask for these at the site root
+/apple-touch-icon.png              /assets/images/icons/apple-touch-icon.png  200
+/apple-touch-icon-precomposed.png  /assets/images/icons/apple-touch-icon.png  200

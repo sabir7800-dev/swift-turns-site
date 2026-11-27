@@ -6,6 +6,7 @@
 // It updates:
 //   - the text of every element with a data-price="..." attribute
 //   - "from £N" in the <title> and description tags of pages whose <body> has data-service="..."
+//   - the business structured data in <script type="application/ld+json" data-schema="business">
 
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -25,11 +26,66 @@ const htmlFiles = (dir) =>
     return name.endsWith('.html') ? [path] : [];
   });
 
+// LocalBusiness structured data for Google. No rating fields until real reviews exist.
+const SITE = 'https://swiftturnoverltd.co.uk';
+const AREAS = ['Haringey', 'Brent', 'Enfield', 'Barnet', 'Islington', 'Camden', 'Harrow', 'Ealing'];
+
+const priceSpec = (service) => {
+  if (service.sizes) {
+    const values = Object.values(service.sizes);
+    return { '@type': 'PriceSpecification', priceCurrency: 'GBP', minPrice: Math.min(...values), maxPrice: Math.max(...values) };
+  }
+  if (service.pricing === 'from') {
+    return { '@type': 'PriceSpecification', priceCurrency: 'GBP', minPrice: Math.min(...Object.values(service.plans).map((plan) => plan.from)) };
+  }
+  if (service.pricing === 'quote') {
+    return { '@type': 'UnitPriceSpecification', priceCurrency: 'GBP', minPrice: service.rate, unitCode: 'HUR' };
+  }
+  const rates = service.plans ? Object.values(service.plans).map((plan) => plan.rate) : [service.rate];
+  return { '@type': 'UnitPriceSpecification', priceCurrency: 'GBP', minPrice: Math.min(...rates), maxPrice: Math.max(...rates), unitCode: 'HUR' };
+};
+
+const allPrices = Object.values(prices.services).flatMap((service) => {
+  const spec = priceSpec(service);
+  return [spec.minPrice, spec.maxPrice].filter((value) => value !== undefined);
+});
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HouseCleaningService',
+  '@id': `${SITE}/#business`,
+  name: 'Swift Turnover Ltd',
+  url: `${SITE}/`,
+  telephone: '+443330540769',
+  email: 'swiftturnoverltd@gmail.com',
+  logo: `${SITE}/assets/images/swift-logo.png`,
+  image: `${SITE}/assets/images/og-image.jpg`,
+  priceRange: `£${Math.min(...allPrices)}–£${Math.max(...allPrices)}`,
+  currenciesAccepted: 'GBP',
+  paymentAccepted: 'Card, Bank transfer',
+  address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
+  areaServed: AREAS.map((name) => ({ '@type': 'AdministrativeArea', name: `London Borough of ${name}` })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Cleaning services',
+    itemListElement: Object.values(prices.services).map((service) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: service.name },
+      priceSpecification: priceSpec(service),
+    })),
+  },
+};
+const schemaJson = JSON.stringify(schema, null, 2);
+
 let problems = 0;
 
 for (const file of htmlFiles(root)) {
   const original = readFileSync(file, 'utf8');
-  let html = original.replace(/(data-price="([^"]+)"[^>]*>)([^<]*)(<)/g, (match, open, key, text, close) => {
+  let html = original.replace(/(<script type="application\/ld\+json" data-schema="business">)[\s\S]*?(<\/script>)/, (match, open, close) => {
+    const indentation = original.slice(0, original.indexOf(match)).split('\n').pop();
+    return `${open}\n${schemaJson.replace(/^/gm, `${indentation}  `)}\n${indentation}${close}`;
+  });
+  html = html.replace(/(data-price="([^"]+)"[^>]*>)([^<]*)(<)/g, (match, open, key, text, close) => {
     const value = prices.resolve(key);
     if (value === undefined) {
       console.error(`${relative(root, file)}: unknown price key "${key}"`);

@@ -944,6 +944,17 @@ a {
   margin-top: 8px;
 }
 
+.card-link {
+  display: inline-block;
+  margin-top: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
 .pricing-wrapper {
   padding-top: 100px;
 }
