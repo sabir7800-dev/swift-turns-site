@@ -49,12 +49,12 @@
         <a href="#contact">Contact</a>
       </nav>
 
-      <a class="button button-primary small" href="#contact">Book a clean</a>
+      <a class="button button-primary small" href="#book">Get your price</a>
     </header>
 
     <main>
       <section class="hero wrapper">
-        <div class="hero-copy reveal">
+        <div class="hero-copy">
           <p class="eyebrow">Premium cleaning for busy spaces</p>
           <h1>Beautiful spaces. Effortless turnovers. Total peace of mind.</h1>
           <p class="lede">
@@ -81,38 +81,80 @@
           </ul>
         </div>
 
-        <div class="hero-visual reveal" aria-label="Swift Turnover dashboard illustration">
-          <div class="orb orb-one"></div>
-          <div class="orb orb-two"></div>
-
-          <div class="dashboard-card tilt-card">
-            <div class="dashboard-header">
-              <span class="status-dot"></span>
-              <span>Every visit includes</span>
-            </div>
-
-            <div class="dashboard-body">
-              <div class="mini-stat">
-                <strong>DBS</strong>
-                <span>Checked team</span>
-              </div>
-              <div class="mini-stat gradient">
-                <strong>Photos</strong>
-                <span>After every clean</span>
+        <div class="hero-booking">
+          <div class="booking-card" id="book">
+            <div class="checker" data-checker data-service="turnover">
+              <p class="booking-card-title">Get your price</p>
+              <div class="checker-ui">
+                <noscript>
+                  <p>See our prices <a href="/#pricing">here</a>, then send the form below or message us on WhatsApp.</p>
+                </noscript>
               </div>
             </div>
 
-            <div class="schedule-row">
-              <span>Room-by-room checklist</span>
-            </div>
-            <div class="schedule-row">
-              <span>Damage flagged straight away</span>
-            </div>
-            <div class="schedule-row">
-              <span>Flat price by property size</span>
-            </div>
+            <form class="booking-form quote-form" name="quote-form" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
+              <input type="hidden" name="form-name" value="quote-form" />
+              <p class="honeypot">
+                <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+              </p>
+              <input type="hidden" name="service" value="" />
+              <input type="hidden" name="property-size" value="" />
+              <input type="hidden" name="bathrooms" value="" />
+              <input type="hidden" name="frequency" value="" />
+              <input type="hidden" name="hours" value="" />
+              <input type="hidden" name="extras" value="" />
+              <input type="hidden" name="price-shown" value="" />
+              <input type="hidden" name="landing-page" value="" />
+
+              <p class="booking-form-title">Book this clean</p>
+
+              <div class="form-row">
+                <label>
+                  Postcode
+                  <input type="text" name="postcode" autocomplete="postal-code" required />
+                </label>
+                <label>
+                  Phone
+                  <input type="tel" name="phone" autocomplete="tel" required />
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>
+                  <span>Email <span class="optional">(optional)</span></span>
+                  <input type="email" name="email" autocomplete="email" />
+                </label>
+                <label>
+                  <span>Preferred date <span class="optional">(optional)</span></span>
+                  <input type="date" name="preferred-date" />
+                </label>
+              </div>
+
+              <label>
+                <span>How did you hear about us? <span class="optional">(optional)</span></span>
+                <select name="heard-about-us">
+                  <option value="">Choose...</option>
+                  <option>Google search</option>
+                  <option>Google ad</option>
+                  <option>Google Maps</option>
+                  <option>Facebook or Instagram</option>
+                  <option>Recommendation</option>
+                  <option>Flyer or business card</option>
+                  <option>Other</option>
+                </select>
+              </label>
+
+              <label class="consent">
+                <input type="checkbox" name="privacy-consent" value="Agreed" required />
+                <span>I agree to Swift Turnover Ltd using these details to reply to my booking request, as set out in the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span>
+              </label>
+
+              <div data-netlify-recaptcha="true"></div>
+
+              <button type="submit" class="button button-primary">Book this clean</button>
+              <p class="form-note">No payment now. We'll WhatsApp you within 15 minutes (8am–8pm) to confirm your slot.</p>
+            </form>
           </div>
-
         </div>
       </section>
 
@@ -236,9 +278,9 @@
               <div><dt>1-bed</dt><dd>£<span data-price="services.turnover.sizes.1-bed">70</span></dd></div>
               <div><dt>2-bed</dt><dd>£<span data-price="services.turnover.sizes.2-bed">90</span></dd></div>
               <div><dt>3-bed</dt><dd>£<span data-price="services.turnover.sizes.3-bed">120</span></dd></div>
-              <div><dt>4-bed+</dt><dd>£<span data-price="services.turnover.sizes.4-bed">155</span></dd></div>
+              <div><dt>4-bed</dt><dd>£<span data-price="services.turnover.sizes.4-bed">155</span></dd></div>
             </dl>
-            <a href="#contact" class="button button-secondary" data-service="Airbnb / short-let turnover">Book this clean</a>
+            <a href="#book" class="button button-secondary" data-service="turnover">Book this clean</a>
           </article>
 
           <article class="pricing-card">
@@ -252,9 +294,9 @@
               <div><dt>1-bed</dt><dd>£<span data-price="services.endOfTenancy.sizes.1-bed">190</span></dd></div>
               <div><dt>2-bed</dt><dd>£<span data-price="services.endOfTenancy.sizes.2-bed">245</span></dd></div>
               <div><dt>3-bed</dt><dd>£<span data-price="services.endOfTenancy.sizes.3-bed">310</span></dd></div>
-              <div><dt>4-bed+</dt><dd>£<span data-price="services.endOfTenancy.sizes.4-bed">380</span></dd></div>
+              <div><dt>4-bed</dt><dd>£<span data-price="services.endOfTenancy.sizes.4-bed">380</span></dd></div>
             </dl>
-            <a href="#contact" class="button button-secondary" data-service="End of tenancy">Book this clean</a>
+            <a href="#book" class="button button-secondary" data-service="endOfTenancy">Book this clean</a>
           </article>
 
           <article class="pricing-card">
@@ -267,9 +309,9 @@
               <div><dt>1-bed</dt><dd>£<span data-price="services.deep.sizes.1-bed">160</span></dd></div>
               <div><dt>2-bed</dt><dd>£<span data-price="services.deep.sizes.2-bed">210</span></dd></div>
               <div><dt>3-bed</dt><dd>£<span data-price="services.deep.sizes.3-bed">280</span></dd></div>
-              <div><dt>4-bed+</dt><dd>£<span data-price="services.deep.sizes.4-bed">350</span></dd></div>
+              <div><dt>4-bed</dt><dd>£<span data-price="services.deep.sizes.4-bed">350</span></dd></div>
             </dl>
-            <a href="#contact" class="button button-secondary" data-service="Deep clean">Book this clean</a>
+            <a href="#book" class="button button-secondary" data-service="deep">Book this clean</a>
           </article>
 
           <article class="pricing-card">
@@ -281,7 +323,7 @@
               <div><dt>Regular<small>Weekly or fortnightly · min £<span data-price="services.regular.minTotal">75</span></small></dt><dd>£<span data-price="services.regular.rate">25</span>/hr</dd></div>
               <div><dt>One-off<small>Standard clean · min £<span data-price="services.oneOff.minTotal">78</span></small></dt><dd>£<span data-price="services.oneOff.rate">26</span>/hr</dd></div>
             </dl>
-            <a href="#contact" class="button button-secondary" data-service="Regular clean">Book this clean</a>
+            <a href="#book" class="button button-secondary" data-service="regular">Book this clean</a>
           </article>
 
           <article class="pricing-card">
@@ -293,7 +335,7 @@
               <div><dt>Once a week<small>3-hour minimum · £<span data-price="services.housekeeper.plans.weekly.minTotal">84</span>/visit</small></dt><dd>£<span data-price="services.housekeeper.plans.weekly.rate">28</span>/hr</dd></div>
               <div><dt>Twice a week<small>2-hour minimum per visit</small></dt><dd>£<span data-price="services.housekeeper.plans.twiceWeekly.rate">30</span>/hr</dd></div>
             </dl>
-            <a href="#contact" class="button button-secondary" data-service="Housekeeper">Book this clean</a>
+            <a href="#book" class="button button-secondary" data-service="housekeeper">Book this clean</a>
           </article>
 
           <article class="pricing-card">
@@ -305,7 +347,7 @@
               <div><dt>Weekly</dt><dd><small>from</small> £<span data-price="services.communal.plans.weekly.from">30</span></dd></div>
               <div><dt>Fortnightly</dt><dd><small>from</small> £<span data-price="services.communal.plans.fortnightly.from">35</span></dd></div>
             </dl>
-            <a href="#contact" class="button button-secondary" data-service="Communal areas">Get a price</a>
+            <a href="#book" class="button button-secondary" data-service="communal">Get a price</a>
           </article>
 
           <article class="pricing-card">
@@ -317,7 +359,7 @@
             <dl class="price-list">
               <div><dt>Hourly rate</dt><dd><small>from</small> £<span data-price="services.office.rate">22</span>/hr</dd></div>
             </dl>
-            <a href="#contact" class="button button-secondary" data-service="Office">Get a fixed quote</a>
+            <a href="#book" class="button button-secondary" data-service="office">Get a fixed quote</a>
           </article>
 
           <article class="pricing-card extras-card">
@@ -439,80 +481,10 @@
             <a class="contact-email-link" href="tel:03330540769">Call us: 0333 054 0769</a>
           </div>
 
-          <div class="contact-form-panel">
-            <p class="form-intro">Tell us about your property and we'll come back to you same-day.</p>
+          <div class="contact-cta">
+            <p class="form-intro">Know what you need?</p>
             <p class="contact-trust">DBS-checked · Photos after every clean · Pay by card or bank transfer before your visit</p>
-
-            <!-- Netlify Forms: submissions appear under Forms in the Netlify dashboard (see README). -->
-            <form class="quote-form" name="quote-form" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
-              <input type="hidden" name="form-name" value="quote-form" />
-              <p class="honeypot">
-                <label>Don't fill this out if you're human: <input name="bot-field" /></label>
-              </p>
-
-              <div class="form-row">
-                <label>
-                  Service
-                  <select id="service" name="Service" required>
-                    <option value="">Select...</option>
-                    <option>Airbnb / short-let turnover</option>
-                    <option>Deep clean</option>
-                    <option>End of tenancy</option>
-                    <option>Regular clean</option>
-                    <option>One-off clean</option>
-                    <option>Housekeeper</option>
-                    <option>Communal areas</option>
-                    <option>Office</option>
-                  </select>
-                </label>
-                <label>
-                  Property size
-                  <select id="property-size" name="Property size" required>
-                    <option value="">Select...</option>
-                    <option>Studio</option>
-                    <option>1-bed</option>
-                    <option>2-bed</option>
-                    <option>3-bed</option>
-                    <option>4-bed+</option>
-                    <option>Office / other</option>
-                  </select>
-                </label>
-              </div>
-
-              <div class="form-row">
-                <label>
-                  Postcode
-                  <input id="postcode" type="text" name="Postcode" autocomplete="postal-code" required />
-                </label>
-                <label>
-                  Preferred date
-                  <input id="preferred-date" type="date" name="Preferred date" />
-                </label>
-              </div>
-
-              <label>
-                Name
-                <input id="name" type="text" name="Name" autocomplete="name" required />
-              </label>
-
-              <div class="form-row">
-                <label>
-                  Phone
-                  <input id="phone" type="tel" name="Phone" autocomplete="tel" required />
-                </label>
-                <label>
-                  <span>Email <span class="optional">(optional)</span></span>
-                  <input id="email" type="email" name="Email" autocomplete="email" />
-                </label>
-              </div>
-
-              <label class="consent">
-                <input id="privacy-consent" type="checkbox" name="Privacy consent" value="Agreed" required />
-                <span>I agree to Swift Turnover Ltd using these details to reply to my enquiry, as set out in the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span>
-              </label>
-
-              <button type="submit" class="button button-primary">Request a quote</button>
-            </form>
+            <a class="button button-primary large" href="#book">Get your price and book</a>
           </div>
         </div>
       </section>
@@ -539,5 +511,6 @@
 
     <script src="/assets/js/prices.js"></script>
     <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/checker.js"></script>
   </body>
 </html>

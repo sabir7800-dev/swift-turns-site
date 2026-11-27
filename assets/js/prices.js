@@ -8,7 +8,7 @@ window.SWIFT_PRICES = {
     '1-bed': '1-bed',
     '2-bed': '2-bed',
     '3-bed': '3-bed',
-    '4-bed': '4-bed+',
+    '4-bed': '4-bed',
   },
 
   services: {

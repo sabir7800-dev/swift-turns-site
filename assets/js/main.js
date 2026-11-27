@@ -55,11 +55,3 @@ tiltEls.forEach((card) => {
   card.addEventListener('pointermove', (event) => handleTilt(card, event));
   card.addEventListener('pointerleave', () => resetTilt(card));
 });
-
-const serviceSelect = document.getElementById('service');
-
-document.querySelectorAll('[data-service]').forEach((button) => {
-  button.addEventListener('click', () => {
-    if (serviceSelect) serviceSelect.value = button.dataset.service;
-  });
-});
