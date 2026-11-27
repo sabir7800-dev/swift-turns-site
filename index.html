@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- redeploy: trigger Netlify form re-scan -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Airbnb, End of Tenancy & Home Cleaning in Haringey & Brent | Swift Turnover</title>
@@ -14,11 +13,11 @@
     <meta property="og:title" content="Airbnb, End of Tenancy & Home Cleaning in Haringey & Brent | Swift Turnover" />
     <meta property="og:description" content="Airbnb turnovers, end of tenancy, deep cleans and regular housekeeping across North & North West London, based in Haringey and Brent. DBS-checked team, eco-friendly product options available." />
     <meta property="og:url" content="https://swiftturnoverltd.co.uk/" />
-    <meta property="og:image" content="https://swiftturnoverltd.co.uk/logo.png" />
+    <meta property="og:image" content="https://swiftturnoverltd.co.uk/assets/images/swift-logo.png" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Airbnb, End of Tenancy & Home Cleaning in Haringey & Brent | Swift Turnover" />
     <meta name="twitter:description" content="Airbnb turnovers, end of tenancy, deep cleans and housekeeping across North & North West London. DBS-checked team, eco-friendly product options available." />
-    <meta name="twitter:image" content="https://swiftturnoverltd.co.uk/logo.png" />
+    <meta name="twitter:image" content="https://swiftturnoverltd.co.uk/assets/images/swift-logo.png" />
     <link rel="canonical" href="https://swiftturnoverltd.co.uk/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,15 +25,15 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/assets/images/icons/apple-touch-icon.png" />
   </head>
   <body>
     <header class="topbar wrapper">
       <div class="brand" aria-label="Swift Turnover Ltd home">
-        <img src="logo.png" alt="Swift Turnover Ltd logo" class="brand-icon" />
+        <img src="/assets/images/swift-logo.png" alt="Swift Turnover Ltd logo" class="brand-icon" />
         <div class="brand-copy">
           <strong>Swift Turnover Ltd</strong>
           <span>Property care & cleaning</span>
@@ -194,7 +193,6 @@
               <li>Final walkthrough polish</li>
             </ul>
           </article>
-
         </div>
       </section>
 
@@ -202,7 +200,7 @@
         <div class="section-heading centered">
           <p class="eyebrow">Pricing</p>
           <h2>Flat prices, by property size.</h2>
-          <p class="lede" style="margin-left: auto; margin-right: auto;">No hidden extras. Pick your clean, book online or message us on WhatsApp.</p>
+          <p class="lede">No hidden extras. Pick your clean, book online or message us on WhatsApp.</p>
         </div>
 
         <div class="trust-strip">
@@ -367,7 +365,7 @@
         <div class="section-heading centered">
           <p class="eyebrow">Get in touch</p>
           <h2>Ready for a spotless space that feels instantly guest-ready?</h2>
-          <p class="lede" style="margin-left: auto; margin-right: auto;">North &amp; North West London, based in Haringey and Brent. Outside that? Ask anyway — we may still be able to help.</p>
+          <p class="lede">North &amp; North West London, based in Haringey and Brent. Outside that? Ask anyway — we may still be able to help.</p>
         </div>
 
         <div class="contact-panel">
@@ -382,15 +380,10 @@
             <p class="form-intro">Tell us about your property and we'll come back to you same-day.</p>
             <p class="contact-trust">DBS-checked · Photos after every clean · Pay only before your visit</p>
 
-            <!--
-              Quote form uses Netlify's built-in form handling (native to this host, no external
-              service, no activation step). Submissions appear under the project's "Forms" tab in
-              Netlify, and can be set to auto-forward to swiftturnoverltd@gmail.com via
-              Forms -> Settings & usage -> Form notifications -> Add notification -> Email notification.
-            -->
+            <!-- Netlify Forms: submissions appear under Forms in the Netlify dashboard (see README). -->
             <form class="quote-form" name="quote-form" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
               <input type="hidden" name="form-name" value="quote-form" />
-              <p style="display:none">
+              <p class="honeypot">
                 <label>Don't fill this out if you're human: <input name="bot-field" /></label>
               </p>
 
@@ -477,6 +470,6 @@
       <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor"><path d="M16.04 3C9.39 3 4 8.37 4 15c0 2.12.56 4.18 1.62 6L4 29l8.2-2.15A12.1 12.1 0 0 0 16.04 27C22.68 27 28 21.63 28 15S22.68 3 16.04 3zm0 21.8c-1.8 0-3.56-.48-5.1-1.4l-.37-.22-4.86 1.27 1.3-4.73-.24-.38A9.7 9.7 0 0 1 5.3 15c0-5.91 4.82-10.7 10.74-10.7 5.9 0 10.66 4.79 10.66 10.7 0 5.92-4.77 9.8-10.66 9.8zm5.86-7.33c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.01 1.26-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.53-.72-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.44 5.47 4.83.76.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>
     </a>
 
-    <script src="script.js"></script>
+    <script src="/assets/js/main.js"></script>
   </body>
 </html>

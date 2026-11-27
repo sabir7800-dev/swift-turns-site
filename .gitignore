@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Dependencies and local tooling
+node_modules/
+.netlify/
+
+# Secrets
+.env
+.env.*

@@ -110,19 +110,6 @@ a {
   display: block;
 }
 
-.brand-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 1.1rem;
-  font-weight: 900;
-  background: linear-gradient(135deg, #2f6350, #6fac8e);
-  color: #f8f4ef;
-  box-shadow: 0 15px 30px rgba(61, 122, 99, 0.2);
-}
-
 .brand-copy {
   display: flex;
   flex-direction: column;
@@ -219,7 +206,6 @@ a {
 
 .hero-copy h1,
 .section-heading h2,
-.cta-panel h2,
 .feature-band h2 {
   margin: 0;
   letter-spacing: -0.06em;
@@ -364,7 +350,7 @@ a {
 }
 
 .mini-stat span {
-  color: rgba(255,255,255,0.72);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.8rem;
 }
 
@@ -379,13 +365,7 @@ a {
   gap: 12px;
   padding: 14px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.09);
-  color: rgba(255,255,255,0.7);
-}
-
-.schedule-row em {
-  font-style: normal;
-  color: #ffffff;
-  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .orb {
@@ -425,11 +405,6 @@ a {
 .tag-one {
   right: 0;
   top: 120px;
-}
-
-.tag-two {
-  left: 10px;
-  bottom: 88px;
 }
 
 .tag-three {
@@ -479,17 +454,17 @@ a {
   text-align: center;
 }
 
-.section-heading.centered h2 {
-  margin-left: auto;
-  margin-right: auto;
-}
-
 .section-heading h2,
-.feature-band h2,
-.cta-panel h2 {
+.feature-band h2 {
   font-size: clamp(2.3rem, 4vw, 3.4rem);
   max-width: 760px;
   color: #1f2b2f;
+}
+
+.section-heading.centered h2,
+.section-heading.centered .lede {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .services-grid {
@@ -501,8 +476,7 @@ a {
 .service-card,
 .pricing-card,
 .process-step,
-.feature-band,
-.cta-panel {
+.feature-band {
   background: rgba(255, 255, 255, 0.45);
   border: 1px solid rgba(29, 40, 42, 0.08);
   border-radius: 24px;
@@ -530,7 +504,7 @@ a {
   border-radius: 16px;
   font-size: 1.8rem;
   background: linear-gradient(135deg, rgba(61, 122, 99, 0.1), rgba(181, 139, 72, 0.12));
-  box-shadow: inset 0 0 0 1px rgba(29,40,42,0.04);
+  box-shadow: inset 0 0 0 1px rgba(29, 40, 42, 0.04);
   margin-bottom: 18px;
 }
 
@@ -544,7 +518,6 @@ a {
 
 .service-card p,
 .process-step p,
-.pricing-card li,
 .feature-list div {
   color: var(--muted);
 }
@@ -601,33 +574,20 @@ a {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
 }
 
 .pricing-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   padding: 28px 22px;
 }
 
-.pricing-card.featured {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(245, 238, 232, 0.9));
-  border-color: rgba(61, 122, 99, 0.18);
-  transform: translateY(-8px);
-}
-
-.badge {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  background: linear-gradient(135deg, var(--primary), #8ec0a9);
-  color: #f8f4ef;
-  font-weight: 900;
-  font-size: 0.68rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  border-radius: 999px;
-  padding: 7px 10px;
+.plan-header h3 {
+  font-size: 1.2rem;
+  line-height: 1.25;
 }
 
 .plan-header p {
@@ -635,44 +595,47 @@ a {
   color: var(--muted);
 }
 
-.price {
-  display: flex;
-  align-items: end;
-  gap: 8px;
-  margin: 24px 0;
-}
-
-.price span {
-  font-size: clamp(2.2rem, 3vw, 2.9rem);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  color: #1f2b2f;
-}
-
-.price small {
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-
-.pricing-card ul {
-  list-style: none;
-  margin: 0 0 26px;
-  padding: 0;
+.price-list {
+  margin: 20px 0 24px;
   display: grid;
+  gap: 2px;
+  flex: 1;
+  align-content: start;
+}
+
+.price-list div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.pricing-card li {
-  position: relative;
-  padding-left: 22px;
+.price-list div:last-child {
+  border-bottom: none;
 }
 
-.pricing-card li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--primary);
-  font-weight: 700;
+.price-list dt {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.price-list dt small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.price-list dd {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #1f2b2f;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .guarantee-banner {
@@ -884,6 +847,46 @@ a {
   box-shadow: 0 0 0 4px rgba(61, 122, 99, 0.16);
 }
 
+.quote-form .optional {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.quote-form label.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.quote-form label.consent input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--primary);
+}
+
+.quote-form label.consent a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.quote-form .honeypot {
+  display: none;
+}
+
 .quote-form button {
   justify-self: stretch;
   min-height: 54px;
@@ -939,21 +942,6 @@ a {
   font-size: 1.25rem;
 }
 
-.cta-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 30px 28px;
-  background: linear-gradient(135deg, rgba(30, 41, 43, 0.92), rgba(48, 69, 62, 0.92));
-  color: #f5efe8;
-}
-
-.cta-panel h2,
-.cta-panel .eyebrow {
-  color: #f5efe8;
-}
-
 .site-footer {
   display: flex;
   align-items: center;
@@ -967,6 +955,63 @@ a {
 .site-footer div {
   display: flex;
   gap: 18px;
+}
+
+.site-footer .footer-legal {
+  display: block;
+}
+
+.footer-legal p {
+  margin: 0 0 6px;
+}
+
+.footer-legal p:last-child {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.site-footer .footer-links {
+  flex-wrap: wrap;
+}
+
+.whatsapp-float {
+  display: none;
+}
+
+.legal-page {
+  max-width: 720px;
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+
+.legal-page h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 8px;
+  color: #1f2b2f;
+}
+
+.legal-page h2 {
+  font-size: 1.2rem;
+  margin: 32px 0 8px;
+  color: #1f2b2f;
+}
+
+.legal-page p,
+.legal-page li {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.legal-page a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.legal-updated {
+  font-size: 0.85rem;
 }
 
 .confirm-panel {
@@ -1073,8 +1118,6 @@ a {
 
   .hero,
   .feature-band,
-  .cta-panel,
-  .pricing-grid,
   .process-grid,
   .services-grid,
   .stats,
@@ -1090,8 +1133,11 @@ a {
     min-width: 0;
   }
 
+  .pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .contact-panel {
-    grid-template-columns: minmax(0, 1fr);
     padding: 32px 26px;
   }
 
@@ -1111,13 +1157,8 @@ a {
     min-height: 420px;
   }
 
-  .feature-band,
-  .cta-panel {
+  .feature-band {
     display: block;
-  }
-
-  .cta-panel .button {
-    margin-top: 20px;
   }
 }
 
@@ -1149,6 +1190,11 @@ a {
   .site-footer {
     flex-direction: column;
     text-align: center;
+    padding-bottom: 100px;
+  }
+
+  .site-footer .footer-links {
+    justify-content: center;
   }
 
   .dashboard-card {
@@ -1159,139 +1205,9 @@ a {
     flex-direction: column;
     align-items: flex-start;
   }
-}
 
-/* ===== Price lists (grouped pricing cards) ===== */
-.pricing-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.pricing-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.plan-header h3 {
-  font-size: 1.2rem;
-  line-height: 1.25;
-}
-
-.price-list {
-  margin: 20px 0 24px;
-  display: grid;
-  gap: 2px;
-  flex: 1;
-  align-content: start;
-}
-
-.price-list div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.price-list div:last-child {
-  border-bottom: none;
-}
-
-.price-list dt {
-  font-weight: 600;
-  color: var(--text);
-}
-
-.price-list dt small {
-  display: block;
-  font-weight: 500;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.price-list dd {
-  margin: 0;
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: #1f2b2f;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* ===== Booking form additions ===== */
-.quote-form .optional {
-  text-transform: none;
-  letter-spacing: normal;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.quote-form label.consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: normal;
-  text-transform: none;
-  color: var(--text);
-  line-height: 1.45;
-  cursor: pointer;
-}
-
-.quote-form label.consent input {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  min-height: 24px;
-  margin: 0;
-  padding: 0;
-  accent-color: var(--primary);
-}
-
-.quote-form label.consent a {
-  color: var(--primary);
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-/* ===== Footer legal line ===== */
-.site-footer .footer-legal {
-  display: block;
-}
-
-.footer-legal p {
-  margin: 0 0 6px;
-}
-
-.footer-legal p:last-child {
-  font-size: 0.8rem;
-  margin: 0;
-}
-
-.site-footer .footer-links {
-  flex-wrap: wrap;
-}
-
-/* ===== Mobile WhatsApp button (phones only) ===== */
-.whatsapp-float {
-  display: none;
-}
-
-@media (max-width: 980px) {
-  .pricing-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
   .pricing-grid {
     grid-template-columns: 1fr;
-  }
-
-  .site-footer .footer-links {
-    justify-content: center;
   }
 
   .whatsapp-float {
@@ -1308,51 +1224,10 @@ a {
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
     z-index: 50;
   }
-
-  .site-footer {
-    padding-bottom: 100px;
-  }
 }
 
 @media (max-width: 600px) {
   .floating-tag {
     display: none;
   }
-}
-
-/* ===== Privacy page ===== */
-.legal-page {
-  max-width: 720px;
-  padding-top: 48px;
-  padding-bottom: 40px;
-}
-
-.legal-page h1 {
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  margin: 0 0 8px;
-  color: #1f2b2f;
-}
-
-.legal-page h2 {
-  font-size: 1.2rem;
-  margin: 32px 0 8px;
-  color: #1f2b2f;
-}
-
-.legal-page p,
-.legal-page li {
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-.legal-page a {
-  color: var(--primary);
-  font-weight: 600;
-  text-decoration: underline;
-}
-
-.legal-updated {
-  font-size: 0.85rem;
 }
