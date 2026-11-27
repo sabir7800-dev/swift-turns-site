@@ -3,6 +3,13 @@ if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
+if (window.SWIFT_PRICES) {
+  document.querySelectorAll('[data-price]').forEach((el) => {
+    const value = window.SWIFT_PRICES.resolve(el.dataset.price);
+    if (value !== undefined) el.textContent = value;
+  });
+}
+
 const revealEls = document.querySelectorAll('.reveal');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

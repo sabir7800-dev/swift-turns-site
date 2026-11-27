@@ -613,6 +613,58 @@ a {
   white-space: nowrap;
 }
 
+.price-note {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.price-list dd small {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+
+.extras-card .price-list dd {
+  font-size: 1.1rem;
+}
+
+.pricing-notes,
+.offers {
+  margin-top: 22px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.pricing-notes p,
+.offers p {
+  margin: 0;
+}
+
+.pricing-notes a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.offers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.offers p {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(181, 139, 72, 0.14);
+  border: 1px solid rgba(181, 139, 72, 0.3);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
 .guarantee-banner {
   display: flex;
   align-items: center;

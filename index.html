@@ -75,7 +75,7 @@
           </div>
 
           <ul class="hero-points" aria-label="Key benefits">
-            <li>Same-week availability; same-day turnovers on request</li>
+            <li>Same-week availability. Same-day turnovers on request.</li>
             <li>Trusted, detail-focused teams</li>
             <li>Flexible plans for homes and businesses</li>
           </ul>
@@ -199,7 +199,7 @@
         <div class="section-heading centered">
           <p class="eyebrow">Pricing</p>
           <h2>Flat prices, by property size.</h2>
-          <p class="lede">No hidden extras. Pick your clean, book online or message us on WhatsApp.</p>
+          <p class="lede">No hidden extras. No VAT charged. Pick your clean, then book online or message us on WhatsApp.</p>
         </div>
 
         <div class="trust-strip">
@@ -216,7 +216,7 @@
           <div class="trust-item">
             <div class="trust-icon">⚡</div>
             <h3>Fast booking</h3>
-            <p>Same-week availability; same-day turnovers on request</p>
+            <p>Same-week availability. Same-day turnovers on request.</p>
           </div>
           <div class="trust-item">
             <div class="trust-icon">🌿</div>
@@ -232,26 +232,13 @@
               <p>Per turnover</p>
             </div>
             <dl class="price-list">
-              <div><dt>Studio</dt><dd>£55</dd></div>
-              <div><dt>1-bed</dt><dd>£71</dd></div>
-              <div><dt>2-bed</dt><dd>£92</dd></div>
-              <div><dt>3-bed</dt><dd>£121</dd></div>
-              <div><dt>4-bed+</dt><dd>£159</dd></div>
+              <div><dt>Studio</dt><dd>£<span data-price="services.turnover.sizes.studio">55</span></dd></div>
+              <div><dt>1-bed</dt><dd>£<span data-price="services.turnover.sizes.1-bed">70</span></dd></div>
+              <div><dt>2-bed</dt><dd>£<span data-price="services.turnover.sizes.2-bed">90</span></dd></div>
+              <div><dt>3-bed</dt><dd>£<span data-price="services.turnover.sizes.3-bed">120</span></dd></div>
+              <div><dt>4-bed+</dt><dd>£<span data-price="services.turnover.sizes.4-bed">155</span></dd></div>
             </dl>
             <a href="#contact" class="button button-secondary" data-service="Airbnb / short-let turnover">Book this clean</a>
-          </article>
-
-          <article class="pricing-card">
-            <div class="plan-header">
-              <h3>Deep clean</h3>
-              <p>Per visit</p>
-            </div>
-            <dl class="price-list">
-              <div><dt>1-bed</dt><dd>£170</dd></div>
-              <div><dt>2-bed</dt><dd>£225</dd></div>
-              <div><dt>3-bed</dt><dd>£310</dd></div>
-            </dl>
-            <a href="#contact" class="button button-secondary" data-service="Deep clean">Book this clean</a>
           </article>
 
           <article class="pricing-card">
@@ -259,54 +246,131 @@
               <h3>End of tenancy</h3>
               <p>Per clean</p>
             </div>
+            <p class="price-note">Oven, fridge and inside cupboards included</p>
             <dl class="price-list">
-              <div><dt>1-bed</dt><dd>£199</dd></div>
-              <div><dt>2-bed</dt><dd>£259</dd></div>
-              <div><dt>3-bed</dt><dd>£329</dd></div>
+              <div><dt>Studio</dt><dd>£<span data-price="services.endOfTenancy.sizes.studio">160</span></dd></div>
+              <div><dt>1-bed</dt><dd>£<span data-price="services.endOfTenancy.sizes.1-bed">190</span></dd></div>
+              <div><dt>2-bed</dt><dd>£<span data-price="services.endOfTenancy.sizes.2-bed">245</span></dd></div>
+              <div><dt>3-bed</dt><dd>£<span data-price="services.endOfTenancy.sizes.3-bed">310</span></dd></div>
+              <div><dt>4-bed+</dt><dd>£<span data-price="services.endOfTenancy.sizes.4-bed">380</span></dd></div>
             </dl>
             <a href="#contact" class="button button-secondary" data-service="End of tenancy">Book this clean</a>
           </article>
 
           <article class="pricing-card">
             <div class="plan-header">
-              <h3>Regular housekeeper</h3>
+              <h3>Deep clean</h3>
+              <p>Per clean</p>
+            </div>
+            <p class="price-note">Includes 1 bathroom</p>
+            <dl class="price-list">
+              <div><dt>1-bed</dt><dd>£<span data-price="services.deep.sizes.1-bed">160</span></dd></div>
+              <div><dt>2-bed</dt><dd>£<span data-price="services.deep.sizes.2-bed">210</span></dd></div>
+              <div><dt>3-bed</dt><dd>£<span data-price="services.deep.sizes.3-bed">280</span></dd></div>
+              <div><dt>4-bed+</dt><dd>£<span data-price="services.deep.sizes.4-bed">350</span></dd></div>
+            </dl>
+            <a href="#contact" class="button button-secondary" data-service="Deep clean">Book this clean</a>
+          </article>
+
+          <article class="pricing-card">
+            <div class="plan-header">
+              <h3>Regular &amp; one-off cleans</h3>
+              <p>Hourly, 3-hour minimum</p>
+            </div>
+            <dl class="price-list">
+              <div><dt>Regular<small>Weekly or fortnightly · min £<span data-price="services.regular.minTotal">75</span></small></dt><dd>£<span data-price="services.regular.rate">25</span>/hr</dd></div>
+              <div><dt>One-off<small>Standard clean · min £<span data-price="services.oneOff.minTotal">78</span></small></dt><dd>£<span data-price="services.oneOff.rate">26</span>/hr</dd></div>
+            </dl>
+            <a href="#contact" class="button button-secondary" data-service="Regular clean">Book this clean</a>
+          </article>
+
+          <article class="pricing-card">
+            <div class="plan-header">
+              <h3>Your own housekeeper</h3>
               <p>Hourly</p>
             </div>
             <dl class="price-list">
-              <div><dt>Weekly<small>3 hour minimum</small></dt><dd>£28/hr</dd></div>
-              <div><dt>Twice weekly<small>2 hour minimum</small></dt><dd>£30/hr</dd></div>
+              <div><dt>Once a week<small>3-hour minimum · £<span data-price="services.housekeeper.plans.weekly.minTotal">84</span>/visit</small></dt><dd>£<span data-price="services.housekeeper.plans.weekly.rate">28</span>/hr</dd></div>
+              <div><dt>Twice a week<small>2-hour minimum per visit</small></dt><dd>£<span data-price="services.housekeeper.plans.twiceWeekly.rate">30</span>/hr</dd></div>
             </dl>
-            <a href="#contact" class="button button-secondary" data-service="Regular clean / Housekeeper">Book this clean</a>
+            <a href="#contact" class="button button-secondary" data-service="Housekeeper">Book this clean</a>
           </article>
+
+          <article class="pricing-card">
+            <div class="plan-header">
+              <h3>Communal areas</h3>
+              <p>Blocks of flats, per visit</p>
+            </div>
+            <dl class="price-list">
+              <div><dt>Weekly</dt><dd><small>from</small> £<span data-price="services.communal.plans.weekly.from">30</span></dd></div>
+              <div><dt>Fortnightly</dt><dd><small>from</small> £<span data-price="services.communal.plans.fortnightly.from">35</span></dd></div>
+            </dl>
+            <a href="#contact" class="button button-secondary" data-service="Communal areas">Get a price</a>
+          </article>
+
+          <article class="pricing-card">
+            <div class="plan-header">
+              <h3>Office cleaning</h3>
+              <p>Quoted per site</p>
+            </div>
+            <p class="price-note">Tell us about your space for a fixed quote</p>
+            <dl class="price-list">
+              <div><dt>Hourly rate</dt><dd><small>from</small> £<span data-price="services.office.rate">22</span>/hr</dd></div>
+            </dl>
+            <a href="#contact" class="button button-secondary" data-service="Office">Get a fixed quote</a>
+          </article>
+
+          <article class="pricing-card extras-card">
+            <div class="plan-header">
+              <h3>Extras</h3>
+              <p>Add to any clean</p>
+            </div>
+            <dl class="price-list">
+              <div><dt>Extra bathroom<small>Deep clean or end of tenancy, each</small></dt><dd>+£<span data-price="extras.extraBathroom.price">25</span></dd></div>
+              <div><dt>Oven clean<small>With a regular or deep clean</small></dt><dd>+£<span data-price="extras.oven.price">35</span></dd></div>
+              <div><dt>Inside fridge</dt><dd>+£<span data-price="extras.fridge.price">15</span></dd></div>
+              <div><dt>Inside windows</dt><dd><small>from</small> £<span data-price="extras.windows.price">20</span></dd></div>
+              <div><dt>Same-day booking</dt><dd>+<span data-price="extras.sameDay.percent">20</span>%</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="pricing-notes">
+          <p><strong>No VAT charged.</strong> Bigger than 4 bedrooms, or very heavily soiled? <a href="https://wa.me/447498906097" target="_blank" rel="noopener">Send us photos for a fixed quote</a>.</p>
+        </div>
+
+        <div class="offers">
+          <p><strong>Returning clients:</strong> £<span data-price="offers.returningDiscount">10</span> off</p>
+          <p><strong>New Airbnb hosts and agencies:</strong> first 3 turnovers at the 1-bed price</p>
         </div>
 
         <div class="guarantee-banner">
           <span class="guarantee-icon">🤝</span>
-          <p><strong>Our guarantee:</strong> Not happy with a clean? Tell us within 24 hours and we'll discuss a return visit or a partial refund.</p>
+          <p><strong>Our guarantee:</strong> Missed something? Tell us within 24 hours and we'll come back and re-clean those areas free.</p>
         </div>
       </section>
 
       <section id="process" class="section wrapper reveal">
         <div class="section-heading">
           <p class="eyebrow">How it works</p>
-          <h2>Fast, simple, and stress-free from first call to final polish.</h2>
+          <h2>Fast, simple, and stress-free from first click to final polish.</h2>
         </div>
 
         <div class="process-grid">
           <div class="process-step">
             <span>01</span>
-            <h3>Request a quote</h3>
-            <p>Tell us about the property, service type, and desired timing.</p>
+            <h3>Get your price</h3>
+            <p>Pick your clean and property size and see the price straight away.</p>
           </div>
           <div class="process-step">
             <span>02</span>
-            <h3>We plan your visit</h3>
-            <p>We match your space with a tailored service checklist and schedule.</p>
+            <h3>Pick a date</h3>
+            <p>Send your booking request and we'll confirm your slot on WhatsApp.</p>
           </div>
           <div class="process-step">
             <span>03</span>
-            <h3>Enjoy the result</h3>
-            <p>Your property is refreshed, polished, and ready for what comes next.</p>
+            <h3>We clean and send photos</h3>
+            <p>We clean to our room-by-room checklist and send you a photo report when we finish.</p>
           </div>
         </div>
       </section>
@@ -347,15 +411,15 @@
           </details>
           <details class="faq-item">
             <summary>How does payment work?</summary>
-            <p>Payment is taken before your scheduled visit.</p>
+            <p>Pay by card or bank transfer before your visit.</p>
           </details>
           <details class="faq-item">
             <summary>What areas do you cover?</summary>
-            <p>North &amp; North West London, based in Haringey and Brent. We regularly cover Enfield, Barnet, Islington, Hackney, Waltham Forest, Harrow, Camden and Ealing. Don't see your area? Get in touch with your postcode anyway — we may still be able to help.</p>
+            <p>North &amp; North West London, based in Haringey and Brent. We cover Haringey, Brent, Enfield, Barnet, Islington, Camden, Harrow and Ealing. Don't see your area? Get in touch with your postcode anyway — we may still be able to help.</p>
           </details>
           <details class="faq-item">
             <summary>Can I cancel or reschedule a booking?</summary>
-            <p>Yes. Please give at least 24 hours' notice for one-off cleans and 48 hours' notice for regular cleans. Cancellations with less notice than this are charged.</p>
+            <p>Yes. Please give at least 24 hours' notice for one-off cleans and 48 hours' notice for regular cleans. Cancellations with less notice than this are charged in full.</p>
           </details>
         </div>
       </section>
@@ -377,7 +441,7 @@
 
           <div class="contact-form-panel">
             <p class="form-intro">Tell us about your property and we'll come back to you same-day.</p>
-            <p class="contact-trust">DBS-checked · Photos after every clean · Pay only before your visit</p>
+            <p class="contact-trust">DBS-checked · Photos after every clean · Pay by card or bank transfer before your visit</p>
 
             <!-- Netlify Forms: submissions appear under Forms in the Netlify dashboard (see README). -->
             <form class="quote-form" name="quote-form" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
@@ -394,7 +458,10 @@
                     <option>Airbnb / short-let turnover</option>
                     <option>Deep clean</option>
                     <option>End of tenancy</option>
-                    <option>Regular clean / Housekeeper</option>
+                    <option>Regular clean</option>
+                    <option>One-off clean</option>
+                    <option>Housekeeper</option>
+                    <option>Communal areas</option>
                     <option>Office</option>
                   </select>
                 </label>
@@ -470,6 +537,7 @@
       <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor"><path d="M16.04 3C9.39 3 4 8.37 4 15c0 2.12.56 4.18 1.62 6L4 29l8.2-2.15A12.1 12.1 0 0 0 16.04 27C22.68 27 28 21.63 28 15S22.68 3 16.04 3zm0 21.8c-1.8 0-3.56-.48-5.1-1.4l-.37-.22-4.86 1.27 1.3-4.73-.24-.38A9.7 9.7 0 0 1 5.3 15c0-5.91 4.82-10.7 10.74-10.7 5.9 0 10.66 4.79 10.66 10.7 0 5.92-4.77 9.8-10.66 9.8zm5.86-7.33c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.01 1.26-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.53-.72-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.44 5.47 4.83.76.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>
     </a>
 
+    <script src="/assets/js/prices.js"></script>
     <script src="/assets/js/main.js"></script>
   </body>
 </html>
