@@ -1,7 +1,7 @@
 // Google Consent Mode v2 defaults and a lightweight cookie banner.
 // Load this synchronously in <head>, before any Google tag, so nothing is stored until the visitor accepts.
 //
-// TODO: CMP script. To use a Google-certified consent platform instead (e.g. Cookiebot, CookieYes),
+// Optional: to use a Google-certified consent platform instead (e.g. Cookiebot, CookieYes),
 // add its script above this one in every page's <head> and delete the banner part of this file
 // (everything after the gtag('consent', 'default', ...) call).
 
