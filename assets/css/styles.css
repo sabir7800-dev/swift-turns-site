@@ -733,6 +733,43 @@ a {
   text-decoration: underline;
 }
 
+.housekeeper {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+  padding: 34px 32px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(61, 122, 99, 0.1), rgba(181, 139, 72, 0.08));
+  border: 1px solid rgba(61, 122, 99, 0.2);
+}
+
+.housekeeper h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #1f2b2f;
+}
+
+.housekeeper .lede {
+  margin: 12px 0 20px;
+}
+
+.housekeeper-prices {
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.housekeeper-prices .price-list {
+  margin-top: 0;
+}
+
+.housekeeper-prices .button {
+  width: 100%;
+}
+
 .final-cta {
   padding: 44px 32px;
   border-radius: 28px;
@@ -1626,7 +1663,8 @@ a {
   }
 
   .landing-hero,
-  .included {
+  .included,
+  .housekeeper {
     grid-template-columns: minmax(0, 1fr);
   }
 
