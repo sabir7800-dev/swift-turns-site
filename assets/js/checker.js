@@ -25,21 +25,31 @@
     bathrooms: 1,
     plan: null,
     hours: null,
+    extraTime: 0,
     extras: new Set(),
+    extrasOpen: false,
   };
 
   const service = () => prices.services[state.service];
   const plan = () => (service().plans ? service().plans[state.plan] : service());
-  const money = (amount) => `£${amount}`;
+  const money = (amount) => `£${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+  const hoursText = (hours) => `${hours} ${hours === 1 ? 'hour' : 'hours'}`;
+  const EXTRA_TIME_LABELS = { 0: 'None', 0.5: '+30 min', 1: '+1 hr' };
 
   const resetForService = () => {
     const current = service();
-    const sizes = current.sizes ? Object.keys(current.sizes) : [];
-    if (!sizes.includes(state.size) && state.size !== QUOTE_SIZE) {
-      state.size = sizes.includes('1-bed') ? '1-bed' : sizes[0] || null;
+    if (current.pricing === 'tiered') {
+      if (!current.bedrooms.includes(state.size)) state.size = '1-bed';
+    } else {
+      const sizes = current.sizes ? Object.keys(current.sizes) : [];
+      if (!sizes.includes(state.size) && state.size !== QUOTE_SIZE) {
+        state.size = sizes.includes('1-bed') ? '1-bed' : sizes[0] || null;
+      }
     }
     state.bathrooms = 1;
     state.plan = current.plans ? Object.keys(current.plans)[0] : null;
+    state.extraTime = 0;
+    state.extrasOpen = false;
     state.hours = current.pricing === 'hourly' ? plan().minHours : null;
     state.extras = new Set([...state.extras].filter((key) => current.extras.includes(key)));
   };
@@ -68,6 +78,14 @@
         total += (state.bathrooms - 1) * prices.extras.extraBathroom.price;
       }
       unit = current.unit;
+    } else if (current.pricing === 'tiered') {
+      const tier = plan();
+      const extraBedrooms = Math.max(0, current.bedrooms.indexOf(state.size) - 1);
+      const extraBathrooms = state.bathrooms - 1;
+      state.hours = tier.baseHours + (extraBedrooms + extraBathrooms) * current.hoursPerExtraRoom + state.extraTime;
+      total = tier.base + (state.hours - tier.baseHours) * tier.extraRate;
+      unit = `${current.unit} · about ${hoursText(state.hours)}`;
+      detail = `${money(tier.base)} for the first ${tier.baseHours} hours, then ${money(tier.extraRate)} per extra hour`;
     } else {
       total = plan().rate * state.hours;
       unit = 'per visit';
@@ -88,8 +106,14 @@
       detail += ` · ${plan().visits} visits a week (${money(total * plan().visits)} a week)`;
     }
 
+    let firstClean = '';
+    if (current.firstCleanAs) {
+      const oneOff = prices.services[current.firstCleanAs];
+      firstClean = `Your first clean is charged as a one-off clean (${money(oneOff.rate)}/hr, ${oneOff.minHours}-hour minimum).`;
+    }
+
     const headline = `${from ? 'From ' : ''}${money(total)}`;
-    return { type: from ? 'from' : 'fixed', headline, unit, detail, label: `${headline} ${unit}` };
+    return { type: from ? 'from' : 'fixed', headline, unit, detail, firstClean, label: `${headline} ${unit}` };
   };
 
   const chip = (name, value, label, checked) => `
@@ -124,7 +148,22 @@
         </fieldset>`;
 
     let detailsStep = '';
-    if (current.pricing === 'size') {
+    if (current.pricing === 'tiered') {
+      detailsStep = `
+        <fieldset class="checker-step">
+          <legend>How often?</legend>
+          <div class="chips">
+            ${Object.entries(current.plans).map(([key, item]) => chip('checker-plan', key, item.label, key === state.plan)).join('')}
+          </div>
+        </fieldset>
+        <fieldset class="checker-step">
+          <legend>Bedrooms</legend>
+          <div class="chips chips-sizes">
+            ${current.bedrooms.map((key) => chip('checker-size', key, SIZE_LABELS[key], key === state.size)).join('')}
+          </div>
+          ${stepper('bathrooms', 'Bathrooms', state.bathrooms, 1, current.maxBathrooms)}
+        </fieldset>`;
+    } else if (current.pricing === 'size') {
       const sizes = [...Object.keys(current.sizes), QUOTE_SIZE];
       detailsStep = `
         <fieldset class="checker-step">
@@ -151,10 +190,18 @@
         </fieldset>`;
     }
 
+    const extraTimeChoice = current.extraTime
+      ? `<p class="extra-time-label">Extra time, for larger or messier homes</p>
+          <div class="chips">
+            ${[0, ...current.extraTime].map((hours) => chip('checker-extra-time', hours, EXTRA_TIME_LABELS[hours], hours === state.extraTime)).join('')}
+          </div>`
+      : '';
+
     const extrasStep =
       current.extras.length && !isQuote
-        ? `<details class="checker-step checker-extras"${state.extras.size ? ' open' : ''}>
-            <summary>Add extras <span>(optional)</span></summary>
+        ? `<details class="checker-step checker-extras"${state.extrasOpen || state.extras.size || state.extraTime ? ' open' : ''}>
+            <summary>${current.extraTime ? 'Add extra time or extras' : 'Add extras'} <span>(optional)</span></summary>
+            ${extraTimeChoice}
             ${current.extras
               .map((key) => {
                 const extra = prices.extras[key];
@@ -180,7 +227,8 @@
       ${extrasStep}
       <div class="checker-result" aria-live="polite">
         <p class="checker-total"><strong>${result.headline}</strong> <span>${result.unit}</span></p>
-        ${note ? `<p class="checker-note">${note}</p>` : ''}
+        ${note ? `<p class="checker-note${current.pricing === 'tiered' && !isQuote ? ' checker-detail' : ''}">${note}</p>` : ''}
+        ${result.firstClean ? `<p class="checker-note">${result.firstClean}</p>` : ''}
         <ul class="checker-includes">
           ${current.includes.map((item) => `<li>${item}</li>`).join('')}
         </ul>
@@ -200,8 +248,10 @@
       if (field) field.value = value;
     };
     set('service', current.name);
-    set('property-size', current.pricing === 'size' ? SIZE_LABELS[state.size] : '');
-    set('bathrooms', current.bathrooms && result.type !== 'quote' ? String(state.bathrooms) : '');
+    const hasSize = ['size', 'tiered'].includes(current.pricing);
+    const hasBathrooms = (current.bathrooms || current.pricing === 'tiered') && result.type !== 'quote';
+    set('bedrooms', hasSize ? SIZE_LABELS[state.size] : '');
+    set('bathrooms', hasBathrooms ? String(state.bathrooms) : '');
     set('frequency', current.plans ? plan().label : '');
     set('hours', state.hours ? String(state.hours) : '');
     set('extras', [...state.extras].map((key) => prices.extras[key].label).join(', '));
@@ -215,11 +265,12 @@
   const trackPriceView = () => {
     clearTimeout(trackTimer);
     trackTimer = setTimeout(() => {
-      const size = service().pricing === 'size' ? state.size : state.plan || '';
-      const key = `${state.service}|${size}`;
+      const size = ['size', 'tiered'].includes(service().pricing) ? state.size : state.plan || '';
+      const frequency = service().pricing === 'tiered' ? state.plan : '';
+      const key = `${state.service}|${size}|${frequency}`;
       if (key === lastTracked || typeof window.swiftTrack !== 'function') return;
       lastTracked = key;
-      window.swiftTrack('price_viewed', { service: state.service, size });
+      window.swiftTrack('price_viewed', frequency ? { service: state.service, size, frequency } : { service: state.service, size });
     }, 1000);
   };
 
@@ -232,10 +283,14 @@
       state.size = value;
     } else if (name === 'checker-plan') {
       state.plan = value;
-      state.hours = plan().minHours;
+      if (service().pricing === 'hourly') state.hours = plan().minHours;
+    } else if (name === 'checker-extra-time') {
+      state.extraTime = Number(value);
+      state.extrasOpen = true;
     } else if (name === 'checker-extra') {
       if (checked) state.extras.add(value);
       else state.extras.delete(value);
+      state.extrasOpen = true;
     } else {
       return;
     }
@@ -244,6 +299,10 @@
     trackPriceView();
   });
 
+  ui.addEventListener('toggle', (event) => {
+    if (event.target.classList?.contains('checker-extras')) state.extrasOpen = event.target.open;
+  }, true);
+
   ui.addEventListener('click', (event) => {
     const button = event.target.closest('button');
     if (!button) return;
@@ -251,7 +310,7 @@
     if (button.dataset.step) {
       const delta = Number(button.dataset.delta);
       if (button.dataset.step === 'bathrooms') {
-        state.bathrooms = Math.min(MAX_BATHROOMS, Math.max(1, state.bathrooms + delta));
+        state.bathrooms = Math.min(service().maxBathrooms || MAX_BATHROOMS, Math.max(1, state.bathrooms + delta));
       } else {
         state.hours = Math.min(MAX_HOURS, Math.max(plan().minHours, state.hours + delta));
       }
@@ -273,7 +332,7 @@
   // "Book this clean" buttons elsewhere on the page pre-select their service in the checker.
   document.querySelectorAll('a[data-service]').forEach((link) => {
     link.addEventListener('click', () => {
-      if (!prices.services[link.dataset.service]) return;
+      if (!prices.services[link.dataset.service] || link.dataset.service === state.service) return;
       state.service = link.dataset.service;
       resetForService();
       render();

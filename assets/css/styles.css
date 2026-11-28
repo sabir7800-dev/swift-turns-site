@@ -450,11 +450,29 @@ a {
   cursor: pointer;
 }
 
+.checker-step legend span {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .checker-extras summary span {
   text-transform: none;
   letter-spacing: normal;
   font-weight: 600;
   color: var(--muted);
+}
+
+.extra-time-label {
+  margin: 4px 0 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.extra-time-label + .chips {
+  margin-bottom: 8px;
 }
 
 .extra {
@@ -1814,8 +1832,8 @@ a {
   }
 
   .landing-copy h1 {
-    font-size: 2.1rem;
-    line-height: 1.08;
+    font-size: 1.8rem;
+    line-height: 1.1;
   }
 
   .landing-copy .lede {
@@ -1824,9 +1842,72 @@ a {
   }
 
   .landing-trust {
-    margin-top: 14px;
-    gap: 6px;
-    font-size: 0.92rem;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    gap: 6px 14px;
+    font-size: 0.82rem;
+  }
+
+  .landing-trust li {
+    padding-left: 22px;
+  }
+
+  .landing-trust li::before {
+    top: 1px;
+    width: 16px;
+    height: 16px;
+    background-size: 10px;
+  }
+
+  .landing .checker-detail {
+    display: none;
+  }
+
+  .landing .booking-card {
+    padding-top: 18px;
+  }
+
+  .landing .checker-step legend {
+    margin-bottom: 6px;
+  }
+
+  .landing .checker-step,
+  .landing .checker-locked {
+    margin-bottom: 10px;
+  }
+
+  .landing .chip span {
+    min-height: 38px;
+  }
+
+  .landing .stepper {
+    margin-top: 6px;
+  }
+
+  .landing .stepper button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .landing .checker-result {
+    padding-top: 12px;
+  }
+
+  .landing .checker-note {
+    font-size: 0.8rem;
+  }
+
+  .landing .checker-total strong {
+    font-size: 2rem;
+  }
+
+  .landing-copy .lede {
+    line-height: 1.45;
+  }
+
+  .landing .landing-hero {
+    padding-top: 8px;
   }
 
   .landing .booking-card-title,

@@ -46,7 +46,7 @@ window.SWIFT_PRICES = {
       short: 'Deep clean',
       pricing: 'size',
       unit: 'per clean',
-      sizes: { '1-bed': 160, '2-bed': 210, '3-bed': 280, '4-bed': 350 },
+      sizes: { '1-bed': 160, '2-bed': 210, '3-bed': 310, '4-bed': 390 },
       bathrooms: true,
       extras: ['oven', 'fridge', 'windows', 'sameDay'],
       includes: [
@@ -59,13 +59,22 @@ window.SWIFT_PRICES = {
     regular: {
       name: 'Regular clean',
       short: 'Regular clean',
-      pricing: 'hourly',
-      rate: 25,
-      minHours: 3,
+      // A set price for the first 2 hours, then an hourly rate for each extra hour, charged in half hours.
+      pricing: 'tiered',
+      unit: 'per clean',
       plans: {
-        weekly: { label: 'Weekly', rate: 25, minHours: 3, visits: 1 },
-        fortnightly: { label: 'Fortnightly', rate: 25, minHours: 3, visits: 1 },
+        weekly: { label: 'Weekly', base: 60, baseHours: 2, extraRate: 25 },
+        fortnightly: { label: 'Fortnightly', base: 70, baseHours: 2, extraRate: 28 },
       },
+      // Hours are worked out from the home: 2 hours for a studio or 1-bed with 1 bathroom,
+      // plus half an hour for each extra bedroom and each extra bathroom.
+      bedrooms: ['studio', '1-bed', '2-bed', '3-bed', '4-bed', '5-bed'],
+      maxBathrooms: 4,
+      hoursPerExtraRoom: 0.5,
+      // Optional "Add extra time" choices for larger or messier homes, in hours.
+      extraTime: [0.5, 1],
+      // The first clean for a new regular client is charged as a one-off clean.
+      firstCleanAs: 'oneOff',
       extras: ['oven', 'fridge', 'windows'],
       includes: [
         'Kitchen and bathroom sanitising',
@@ -111,8 +120,8 @@ window.SWIFT_PRICES = {
       short: 'Communal areas',
       pricing: 'from',
       plans: {
-        weekly: { label: 'Weekly', from: 30 },
-        fortnightly: { label: 'Fortnightly', from: 35 },
+        weekly: { label: 'Weekly', from: 40 },
+        fortnightly: { label: 'Fortnightly', from: 60 },
       },
       extras: [],
       includes: [
@@ -159,6 +168,9 @@ window.SWIFT_PRICES.resolve = function (key) {
     if (service.sizes) return Math.min(...Object.values(service.sizes));
     if (service.plans && service.pricing === 'from') {
       return Math.min(...Object.values(service.plans).map((plan) => plan.from));
+    }
+    if (service.plans && service.pricing === 'tiered') {
+      return Math.min(...Object.values(service.plans).map((plan) => plan.base));
     }
     return service.rate;
   }

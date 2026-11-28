@@ -38,6 +38,9 @@ const priceSpec = (service) => {
   if (service.pricing === 'from') {
     return { '@type': 'PriceSpecification', priceCurrency: 'GBP', minPrice: Math.min(...Object.values(service.plans).map((plan) => plan.from)) };
   }
+  if (service.pricing === 'tiered') {
+    return { '@type': 'PriceSpecification', priceCurrency: 'GBP', minPrice: Math.min(...Object.values(service.plans).map((plan) => plan.base)) };
+  }
   if (service.pricing === 'quote') {
     return { '@type': 'UnitPriceSpecification', priceCurrency: 'GBP', minPrice: service.rate, unitCode: 'HUR' };
   }
@@ -98,7 +101,16 @@ for (const file of htmlFiles(root)) {
   const service = html.match(/<body[^>]*data-service="([^"]+)"/)?.[1];
   if (service) {
     const from = prices.resolve(`from:${service}`);
-    const fix = (text) => text.replace(/from £\d+/g, `from £${from}`);
+    const plans = Object.values(prices.services[service].plans || {});
+    const planPrice = (plan) => plan.base ?? plan.from;
+    const labels = plans.map((plan) => plan.label).join('|') || '(?!)';
+    // "Weekly from £60" uses that plan's price; any other "from £N" uses the service's lowest price.
+    const fix = (text) => {
+      plans.forEach((plan) => {
+        if (planPrice(plan) !== undefined) text = text.replace(new RegExp(`${plan.label} from £\\d+`, 'g'), `${plan.label} from £${planPrice(plan)}`);
+      });
+      return text.replace(new RegExp(`(?<!(?:${labels}) )from £\\d+`, 'g'), `from £${from}`);
+    };
     html = html
       .replace(/<title>[^<]*<\/title>/, fix)
       .replace(/<meta (name="description"|property="og:[^"]+"|name="twitter:[^"]+") content="[^"]*"/g, fix)

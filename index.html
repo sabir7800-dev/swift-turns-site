@@ -41,7 +41,7 @@
         "email": "swiftturnoverltd@gmail.com",
         "logo": "https://swiftturnoverltd.co.uk/assets/images/swift-logo.png",
         "image": "https://swiftturnoverltd.co.uk/assets/images/og-image.jpg",
-        "priceRange": "£22–£380",
+        "priceRange": "£22–£390",
         "currenciesAccepted": "GBP",
         "paymentAccepted": "Card, Bank transfer",
         "address": {
@@ -123,7 +123,7 @@
                 "@type": "PriceSpecification",
                 "priceCurrency": "GBP",
                 "minPrice": 160,
-                "maxPrice": 350
+                "maxPrice": 390
               }
             },
             {
@@ -133,11 +133,9 @@
                 "name": "Regular clean"
               },
               "priceSpecification": {
-                "@type": "UnitPriceSpecification",
+                "@type": "PriceSpecification",
                 "priceCurrency": "GBP",
-                "minPrice": 25,
-                "maxPrice": 25,
-                "unitCode": "HUR"
+                "minPrice": 60
               }
             },
             {
@@ -177,7 +175,7 @@
               "priceSpecification": {
                 "@type": "PriceSpecification",
                 "priceCurrency": "GBP",
-                "minPrice": 30
+                "minPrice": 40
               }
             },
             {
@@ -266,7 +264,7 @@
                 <label>Don't fill this out if you're human: <input name="bot-field" /></label>
               </p>
               <input type="hidden" name="service" value="" />
-              <input type="hidden" name="property-size" value="" />
+              <input type="hidden" name="bedrooms" value="" />
               <input type="hidden" name="bathrooms" value="" />
               <input type="hidden" name="frequency" value="" />
               <input type="hidden" name="hours" value="" />
@@ -480,8 +478,8 @@
             <dl class="price-list">
               <div><dt>1-bed</dt><dd>£<span data-price="services.deep.sizes.1-bed">160</span></dd></div>
               <div><dt>2-bed</dt><dd>£<span data-price="services.deep.sizes.2-bed">210</span></dd></div>
-              <div><dt>3-bed</dt><dd>£<span data-price="services.deep.sizes.3-bed">280</span></dd></div>
-              <div><dt>4-bed</dt><dd>£<span data-price="services.deep.sizes.4-bed">350</span></dd></div>
+              <div><dt>3-bed</dt><dd>£<span data-price="services.deep.sizes.3-bed">310</span></dd></div>
+              <div><dt>4-bed</dt><dd>£<span data-price="services.deep.sizes.4-bed">390</span></dd></div>
             </dl>
             <a href="#book" class="button button-secondary" data-service="deep">Book this clean</a>
           </article>
@@ -489,12 +487,14 @@
           <article class="pricing-card">
             <div class="plan-header">
               <h3>Regular &amp; one-off cleans</h3>
-              <p>Hourly, 3-hour minimum</p>
+              <p>Weekly from £<span data-price="services.regular.plans.weekly.base">60</span> · Fortnightly from £<span data-price="services.regular.plans.fortnightly.base">70</span> (2-hour minimum)</p>
             </div>
             <dl class="price-list">
-              <div><dt>Regular<small>Weekly or fortnightly · min £<span data-price="services.regular.minTotal">75</span></small></dt><dd>£<span data-price="services.regular.rate">25</span>/hr</dd></div>
-              <div><dt>One-off<small>Standard clean · min £<span data-price="services.oneOff.minTotal">78</span></small></dt><dd>£<span data-price="services.oneOff.rate">26</span>/hr</dd></div>
+              <div><dt>Weekly<small>First 2 hours, then £<span data-price="services.regular.plans.weekly.extraRate">25</span>/hr</small></dt><dd>£<span data-price="services.regular.plans.weekly.base">60</span></dd></div>
+              <div><dt>Fortnightly<small>First 2 hours, then £<span data-price="services.regular.plans.fortnightly.extraRate">28</span>/hr</small></dt><dd>£<span data-price="services.regular.plans.fortnightly.base">70</span></dd></div>
+              <div><dt>One-off<small>Standard clean · 3-hour minimum (£<span data-price="services.oneOff.minTotal">78</span>)</small></dt><dd>£<span data-price="services.oneOff.rate">26</span>/hr</dd></div>
             </dl>
+            <p class="price-note">First clean for new regular clients is charged as a one-off clean (£<span data-price="services.oneOff.rate">26</span>/hr, 3-hour minimum).</p>
             <a href="#book" class="button button-secondary" data-service="regular">Book this clean</a>
           </article>
 
@@ -516,8 +516,8 @@
               <p>Blocks of flats, per visit</p>
             </div>
             <dl class="price-list">
-              <div><dt>Weekly</dt><dd><small>from</small> £<span data-price="services.communal.plans.weekly.from">30</span></dd></div>
-              <div><dt>Fortnightly</dt><dd><small>from</small> £<span data-price="services.communal.plans.fortnightly.from">35</span></dd></div>
+              <div><dt>Weekly</dt><dd><small>from</small> £<span data-price="services.communal.plans.weekly.from">40</span></dd></div>
+              <div><dt>Fortnightly</dt><dd><small>from</small> £<span data-price="services.communal.plans.fortnightly.from">60</span></dd></div>
             </dl>
             <a href="#book" class="button button-secondary" data-service="communal">Get a price</a>
           </article>
@@ -550,7 +550,7 @@
         </div>
 
         <div class="pricing-notes">
-          <p><strong>No VAT charged.</strong> Bigger than 4 bedrooms, or very heavily soiled? <a href="https://wa.me/447498906097" target="_blank" rel="noopener">Send us photos for a fixed quote</a>.</p>
+          <p><strong>No VAT charged.</strong> Deep, end of tenancy or Airbnb clean for a home bigger than 4 bedrooms, or very heavily soiled? <a href="https://wa.me/447498906097" target="_blank" rel="noopener">Send us photos for a fixed quote</a>.</p>
         </div>
 
         <div class="offers">
