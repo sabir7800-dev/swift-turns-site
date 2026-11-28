@@ -1,0 +1,67 @@
+// Checks that every page's booking form is one Netlify can detect and record:
+// the form is in the static HTML with the right attributes and hidden form-name, and every page
+// uses exactly the same field names. Run before deploying:
+//
+//   node tools/check-forms.mjs
+
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const REQUIRED = {
+  name: 'quote-form',
+  method: 'POST',
+  action: '/thank-you.html',
+  'data-netlify': 'true',
+  'netlify-honeypot': 'bot-field',
+  'data-netlify-recaptcha': 'true',
+};
+
+const htmlFiles = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    if (name.startsWith('.') || name === 'node_modules' || name === 'tools') return [];
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return htmlFiles(path);
+    return name.endsWith('.html') ? [path] : [];
+  });
+
+const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+
+let problems = 0;
+const fail = (file, message) => {
+  console.error(`✗ ${relative(root, file)}: ${message}`);
+  problems += 1;
+};
+
+let reference = null;
+let referenceFile = null;
+
+for (const file of htmlFiles(root)) {
+  const html = readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  const forms = [...html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/g)];
+  for (const [, openTag, body] of forms) {
+    const formAttrs = attrs(openTag);
+    for (const [key, value] of Object.entries(REQUIRED)) {
+      if (formAttrs[key] !== value) fail(file, `form ${key}="${formAttrs[key] ?? ''}" should be "${value}"`);
+    }
+    const fields = [...body.matchAll(/<(?:input|select|textarea)\b([^>]*)>/g)].map((m) => attrs(m[1])).filter((a) => a.name);
+    const formName = fields.find((field) => field.name === 'form-name');
+    if (!formName || formName.type !== 'hidden' || formName.value !== REQUIRED.name) {
+      fail(file, `needs <input type="hidden" name="form-name" value="${REQUIRED.name}" />`);
+    }
+    if (!/data-netlify-recaptcha="true"/.test(body)) fail(file, 'needs <div data-netlify-recaptcha="true"></div> inside the form');
+    const names = fields.map((field) => field.name).join(', ');
+    if (reference === null) {
+      reference = names;
+      referenceFile = file;
+    } else if (names !== reference) {
+      fail(file, `fields differ from ${relative(root, referenceFile)}:\n    here:  ${names}\n    there: ${reference}`);
+    }
+    console.log(`✓ ${relative(root, file)}`);
+  }
+}
+
+if (reference === null) fail(root, 'no booking form found on any page');
+console.log(problems ? `\n${problems} problem(s)` : `\nAll forms match. Fields: ${reference}`);
+process.exit(problems ? 1 : 0);

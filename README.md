@@ -64,6 +64,13 @@ reCAPTCHA). Hidden fields carry the service, size, extras and price shown. Submi
 **Forms** in Netlify; email alerts are in Forms → Settings & usage → Form notifications. Keep the
 fields identical on every page, or Netlify may drop the ones it didn't detect.
 
+Run `node tools/check-forms.mjs` before deploying: it fails if any page's form is missing a Netlify
+attribute or the hidden `form-name` field, or if the pages' field names differ.
+
+**Form detection must be switched on in Netlify** (Project configuration → Forms → Enable form
+detection), then redeploy. New Netlify projects, including drag-and-drop ones, start with it off;
+while it's off, sending the form returns a 404 page and nothing is recorded.
+
 ## Tracking (Google Ads)
 
 1. Open `assets/js/tracking.js` and paste your Google tag ID into `GOOGLE_TAG_ID`, and your booking
