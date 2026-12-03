@@ -109,7 +109,7 @@
     let firstClean = '';
     if (current.firstCleanAs) {
       const oneOff = prices.services[current.firstCleanAs];
-      firstClean = `Your first clean is charged as a one-off clean (${money(oneOff.rate)}/hr, ${oneOff.minHours}-hour minimum).`;
+      firstClean = `Your first clean is charged as a one-off clean (${money(oneOff.rate)}/hr, ${oneOff.minHours}-hour minimum), as it always takes longer.`;
     }
 
     const headline = `${from ? 'From ' : ''}${money(total)}`;

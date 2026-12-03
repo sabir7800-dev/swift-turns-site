@@ -48,7 +48,15 @@ const priceSpec = (service) => {
   return { '@type': 'UnitPriceSpecification', priceCurrency: 'GBP', minPrice: Math.min(...rates), maxPrice: Math.max(...rates), unitCode: 'HUR' };
 };
 
-const allPrices = Object.values(prices.services).flatMap((service) => {
+// e.g. "Weekly from £60 for the first 2 hours, then £25/hr. ... First clean charged as a one-off clean (£26/hr, 3-hour minimum)."
+const tieredDescription = (service) => {
+  const plans = Object.values(service.plans).map((plan) => `${plan.label} from £${plan.base} for the first ${plan.baseHours} hours, then £${plan.extraRate}/hr.`);
+  const first = prices.services[service.firstCleanAs];
+  if (first) plans.push(`First clean charged as a one-off clean (£${first.rate}/hr, ${first.minHours}-hour minimum).`);
+  return plans.join(' ');
+};
+
+const allPrices =Object.values(prices.services).flatMap((service) => {
   const spec = priceSpec(service);
   return [spec.minPrice, spec.maxPrice].filter((value) => value !== undefined);
 });
@@ -74,6 +82,7 @@ const schema = {
     itemListElement: Object.values(prices.services).map((service) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: service.name },
+      ...(service.pricing === 'tiered' ? { description: tieredDescription(service) } : {}),
       priceSpecification: priceSpec(service),
     })),
   },
