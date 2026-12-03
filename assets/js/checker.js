@@ -250,7 +250,7 @@
     set('service', current.name);
     const hasSize = ['size', 'tiered'].includes(current.pricing);
     const hasBathrooms = (current.bathrooms || current.pricing === 'tiered') && result.type !== 'quote';
-    set('bedrooms', hasSize ? SIZE_LABELS[state.size] : '');
+    set('property-size', hasSize ? SIZE_LABELS[state.size] : '');
     set('bathrooms', hasBathrooms ? String(state.bathrooms) : '');
     set('frequency', current.plans ? plan().label : '');
     set('hours', state.hours ? String(state.hours) : '');
@@ -338,6 +338,20 @@
       render();
     });
   });
+
+  // The form posts natively to Netlify (no fetch), so Netlify's honeypot and reCAPTCHA work as normal.
+  // Just before it goes, refresh the hidden fields and leave a flag for the thank-you page, which
+  // Netlify only shows once it has accepted the submission. tracking.js counts the conversion there.
+  if (form) {
+    form.addEventListener('submit', () => {
+      fillForm(calculate());
+      try {
+        sessionStorage.setItem('swift-form-submitted', String(Date.now()));
+      } catch (error) {
+        // Storage blocked: the booking still sends, it just isn't counted as an ad conversion.
+      }
+    });
+  }
 
   if (form) form.hidden = true;
   resetForService();

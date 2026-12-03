@@ -18,6 +18,12 @@ const REQUIRED = {
   'data-netlify-recaptcha': 'true',
 };
 
+// Every page's form must have exactly these fields, in this order.
+const EXPECTED = [
+  'form-name', 'bot-field', 'service', 'property-size', 'bathrooms', 'frequency', 'hours', 'extras',
+  'price-shown', 'landing-page', 'postcode', 'phone', 'email', 'preferred-date', 'heard-about-us', 'privacy-consent',
+];
+
 const htmlFiles = (dir) =>
   readdirSync(dir).flatMap((name) => {
     if (name.startsWith('.') || name === 'node_modules' || name === 'tools') return [];
@@ -50,8 +56,10 @@ for (const file of htmlFiles(root)) {
     if (!formName || formName.type !== 'hidden' || formName.value !== REQUIRED.name) {
       fail(file, `needs <input type="hidden" name="form-name" value="${REQUIRED.name}" />`);
     }
+    if (!/^\s*<input type="hidden" name="form-name" value="quote-form"/.test(body)) fail(file, 'form-name must be the first thing inside the form');
     if (!/data-netlify-recaptcha="true"/.test(body)) fail(file, 'needs <div data-netlify-recaptcha="true"></div> inside the form');
     const names = fields.map((field) => field.name).join(', ');
+    if (names !== EXPECTED.join(', ')) fail(file, `fields should be exactly:\n    ${EXPECTED.join(', ')}\n    found: ${names}`);
     if (reference === null) {
       reference = names;
       referenceFile = file;

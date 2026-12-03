@@ -60,7 +60,7 @@ add drafts or old copies. Test risky changes on a Netlify Deploy Preview (open a
 ## Booking form
 
 Every page with a price checker has the same Netlify form (`name="quote-form"`, honeypot and
-reCAPTCHA). Hidden fields carry the service, bedrooms, bathrooms, frequency, hours, extras, price shown and landing page. Submissions appear under
+reCAPTCHA). Hidden fields carry the service, property size (bedrooms), bathrooms, frequency, hours, extras, price shown and landing page. Submissions appear under
 **Forms** in Netlify; email alerts are in Forms → Settings & usage → Form notifications. Keep the
 fields identical on every page, or Netlify may drop the ones it didn't detect.
 
