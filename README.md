@@ -73,13 +73,21 @@ while it's off, sending the form returns a 404 page and nothing is recorded.
 
 ## Tracking (Google Ads)
 
-1. Open `assets/js/tracking.js` and paste your Google tag ID into `GOOGLE_TAG_ID`, and your booking
-   conversion label into `BOOKING_CONVERSION_LABEL`.
-2. Nothing loads until the ID is set, and cookies stay off until a visitor clicks Accept.
+Open `assets/js/tracking.js` and replace the placeholders at the top:
 
-Events sent: `call_click`, `whatsapp_click`, `price_viewed` (service and size) and
-`booking_submitted` plus the conversion on `thank-you.html`. With consent, the email and phone from
-the form are passed for enhanced conversions.
+- `GOOGLE_TAG_ID`: your `AW-` ID
+- `CONV_LABEL_FORM`, `CONV_LABEL_CALL`, `CONV_LABEL_WHATSAPP`: the labels of those three conversions
+- `CONV_LABEL_PHONE_SNIPPET`: the label of the "Calls from website" conversion (Google swaps the
+  number 0333 054 0769 for a tracking number for ad visitors, so always write it exactly like that)
+
+While `GOOGLE_TAG_ID` is still `AW-XXXXXXXXX` nothing loads and nothing is sent. Ad cookies stay
+off until a visitor clicks Accept (Google Consent Mode v2, in `consent.js`).
+
+What counts: a form conversion on `thank-you.html`, only when the visitor really sent the form in
+that tab (reloading the page doesn't count again); a call conversion on every `tel:` tap; a
+WhatsApp conversion on every `wa.me` tap. Events also sent: `call_click`, `whatsapp_click`,
+`price_viewed` and `booking_submitted`. With consent, the email and phone from the form are passed
+for enhanced conversions.
 
 ## Landing pages
 

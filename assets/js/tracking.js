@@ -1,28 +1,69 @@
-// Google Ads / Google tag hooks. Nothing is sent to Google until GOOGLE_TAG_ID is filled in,
-// and storage stays off until the visitor accepts cookies (see consent.js).
+// Google Ads tracking. Nothing loads and nothing is sent until the placeholders below are
+// replaced with real values, and ad cookies stay off until the visitor accepts (see consent.js).
 //
-// TODO: Google tag. Paste your Google tag ID (e.g. 'AW-123456789') below. To count bookings as
-// conversions, also paste the conversion label from Google Ads (Goals > Conversions > your
-// conversion > Tag setup), which looks like 'AbC-D_efG-h12_34-567'.
+// WHERE TO PASTE (Google Ads > Goals > Conversions > your conversion > Tag setup > Install the tag yourself):
+//   GOOGLE_TAG_ID             the "AW-" ID, e.g. 'AW-123456789'
+//   CONV_LABEL_FORM           label of the "Booking form" conversion (the part after the slash in send_to)
+//   CONV_LABEL_CALL           label of the "Call click" conversion
+//   CONV_LABEL_WHATSAPP       label of the "WhatsApp click" conversion
+//   CONV_LABEL_PHONE_SNIPPET  label of the "Calls from website" (phone number snippet) conversion
+// A label looks like 'AbC-D_efG-h12_34-567'. Leave any you don't use as 'XXXXXXXX'.
 
-const GOOGLE_TAG_ID = '';
-const BOOKING_CONVERSION_LABEL = '';
+const GOOGLE_TAG_ID = 'AW-XXXXXXXXX';
+const CONV_LABEL_FORM = 'XXXXXXXX';
+const CONV_LABEL_CALL = 'XXXXXXXX';
+const CONV_LABEL_WHATSAPP = 'XXXXXXXX';
+const CONV_LABEL_PHONE_SNIPPET = 'XXXXXXXX';
 
 (() => {
+  // The number shown on the site. Google's phone snippet swaps it for a forwarding number for ad visitors.
+  const PHONE_NUMBER = '0333 054 0769';
+  const FORM_FLAG = 'swift-form-submitted'; // set by checker.js when the booking form is sent
   const ENHANCED_KEY = 'swift-enhanced-conversion';
+  const FLAG_MAX_AGE = 60 * 60 * 1000; // ignore a flag older than an hour
 
-  if (GOOGLE_TAG_ID) {
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GOOGLE_TAG_ID)}`;
-    document.head.appendChild(script);
-    gtag('js', new Date());
-    gtag('config', GOOGLE_TAG_ID, { allow_enhanced_conversions: true });
+  const isReal = (value) => Boolean(value) && !/X{6,}/.test(value);
+  const tagReady = isReal(GOOGLE_TAG_ID);
+  const sendTo = (label) => (tagReady && isReal(label) ? `${GOOGLE_TAG_ID}/${label}` : null);
+
+  // Read and clear the "form sent" flag on the thank-you page, even before a tag ID is added,
+  // so an old flag can never count later.
+  let formFlag = null;
+  let userData = null;
+  if (document.body.classList.contains('thank-you-page')) {
+    try {
+      formFlag = sessionStorage.getItem(FORM_FLAG);
+      userData = JSON.parse(sessionStorage.getItem(ENHANCED_KEY) || 'null');
+      sessionStorage.removeItem(FORM_FLAG);
+      sessionStorage.removeItem(ENHANCED_KEY);
+    } catch (error) {
+      formFlag = null;
+    }
   }
 
-  // Events go to the dataLayer either way, so they're ready the moment a tag is added.
+  // Placeholder still in place: no tag, no events, nothing in the dataLayer.
+  if (!tagReady) {
+    window.swiftTrack = () => {};
+    return;
+  }
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GOOGLE_TAG_ID)}`;
+  document.head.appendChild(script);
+  gtag('js', new Date());
+  gtag('config', GOOGLE_TAG_ID, { allow_enhanced_conversions: true });
+
+  const phoneSnippet = sendTo(CONV_LABEL_PHONE_SNIPPET);
+  if (phoneSnippet) gtag('config', phoneSnippet, { phone_conversion_number: PHONE_NUMBER });
+
   window.swiftTrack = (name, params = {}) => {
     gtag('event', name, params);
+  };
+
+  const conversion = (label) => {
+    const target = sendTo(label);
+    if (target) gtag('event', 'conversion', { send_to: target });
   };
 
   document.addEventListener('click', (event) => {
@@ -31,13 +72,15 @@ const BOOKING_CONVERSION_LABEL = '';
     const href = link.getAttribute('href');
     if (href.startsWith('tel:')) {
       window.swiftTrack('call_click', { link_url: href });
+      conversion(CONV_LABEL_CALL);
     } else if (href.includes('wa.me/')) {
       window.swiftTrack('whatsapp_click', { link_url: href });
+      conversion(CONV_LABEL_WHATSAPP);
     }
   });
 
-  // Enhanced conversions: when a booking is sent, keep the email and phone for the thank-you page,
-  // only if the visitor accepted cookies. Google hashes them before they leave the browser.
+  // Enhanced conversions: keep the email and phone for the thank-you page, only if the visitor
+  // accepted cookies. Google hashes them before they leave the browser.
   const normalisePhone = (value) => {
     const digits = value.replace(/[^\d+]/g, '');
     if (digits.startsWith('+')) return digits;
@@ -59,21 +102,11 @@ const BOOKING_CONVERSION_LABEL = '';
     });
   });
 
-  // Booking conversion: the form redirects to /thank-you.html after Netlify accepts it.
-  if (document.body.classList.contains('thank-you-page')) {
-    let userData = null;
-    try {
-      userData = JSON.parse(sessionStorage.getItem(ENHANCED_KEY) || 'null');
-      sessionStorage.removeItem(ENHANCED_KEY);
-    } catch (error) {
-      userData = null;
-    }
-    if (userData) {
-      gtag('set', 'user_data', Object.fromEntries(Object.entries(userData).filter(([, value]) => value)));
-    }
+  // Booking conversion: only when this visit really sent the form (Netlify shows the
+  // thank-you page after accepting it), so reloading or visiting the page directly never counts.
+  if (formFlag && Date.now() - Number(formFlag) < FLAG_MAX_AGE) {
+    if (userData) gtag('set', 'user_data', Object.fromEntries(Object.entries(userData).filter(([, value]) => value)));
     window.swiftTrack('booking_submitted');
-    if (GOOGLE_TAG_ID && BOOKING_CONVERSION_LABEL) {
-      gtag('event', 'conversion', { send_to: `${GOOGLE_TAG_ID}/${BOOKING_CONVERSION_LABEL}` });
-    }
+    conversion(CONV_LABEL_FORM);
   }
 })();
