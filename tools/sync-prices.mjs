@@ -7,6 +7,7 @@
 //   - the text of every element with a data-price="..." attribute
 //   - "from £N" in the <title> and description tags of pages whose <body> has data-service="..."
 //   - the business structured data in <script type="application/ld+json" data-schema="business">
+//   - the Google rating and review count (from assets/js/reviews.js) in every data-review="..." element
 
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -17,6 +18,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const sandbox = { window: {} };
 vm.runInNewContext(readFileSync(join(root, 'assets/js/prices.js'), 'utf8'), sandbox);
 const prices = sandbox.window.SWIFT_PRICES;
+vm.runInNewContext(readFileSync(join(root, 'assets/js/reviews.js'), 'utf8'), sandbox);
+const reviews = sandbox.window.SWIFT_REVIEWS;
 
 const htmlFiles = (dir) =>
   readdirSync(dir).flatMap((name) => {
@@ -26,7 +29,7 @@ const htmlFiles = (dir) =>
     return name.endsWith('.html') ? [path] : [];
   });
 
-// LocalBusiness structured data for Google. No rating fields until real reviews exist.
+// LocalBusiness structured data for Google. The rating comes from reviews.js (real Google figures only).
 const SITE = 'https://swiftturnoverltd.co.uk';
 const AREAS = ['Haringey', 'Brent', 'Enfield', 'Barnet', 'Islington', 'Camden', 'Harrow', 'Ealing'];
 
@@ -75,6 +78,14 @@ const schema = {
   currenciesAccepted: 'GBP',
   paymentAccepted: 'Card, Bank transfer',
   address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
+  // Real figures from our Google Business Profile, kept in reviews.js.
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: reviews.rating.toFixed(1),
+    reviewCount: reviews.count,
+    bestRating: '5',
+    worstRating: '1',
+  },
   areaServed: AREAS.map((name) => ({ '@type': 'AdministrativeArea', name: `London Borough of ${name}` })),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -101,6 +112,16 @@ for (const file of htmlFiles(root)) {
     const value = prices.resolve(key);
     if (value === undefined) {
       console.error(`${relative(root, file)}: unknown price key "${key}"`);
+      problems += 1;
+      return match;
+    }
+    return `${open}${value}${close}`;
+  });
+
+  html = html.replace(/(data-review="([^"]+)"[^>]*>)([^<]*)(<)/g, (match, open, key, text, close) => {
+    const value = reviews.resolve(key);
+    if (value === undefined) {
+      console.error(`${relative(root, file)}: unknown review key "${key}"`);
       problems += 1;
       return match;
     }

@@ -41,6 +41,13 @@
           "addressLocality": "London",
           "addressCountry": "GB"
         },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "reviewCount": 5,
+          "bestRating": "5",
+          "worstRating": "1"
+        },
         "areaServed": [
           {
             "@type": "AdministrativeArea",
@@ -215,6 +222,7 @@
             <li><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#refresh"></use></svg> Free re-clean within 24h</li>
             <li><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#clock"></use></svg> Same-week start</li>
           </ul>
+          <a class="rating-badge" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span> <span><strong><span data-review="rating">5.0</span> on Google</strong> · <span data-review="count">5</span> reviews</span></a>
         </div>
 
         <div class="hero-booking">
@@ -421,17 +429,6 @@
         </div>
       </section>
 
-      <section id="reviews" class="section wrapper reveal">
-        <div class="reviews-panel">
-          <div>
-            <p class="eyebrow">Reviews</p>
-            <h2>Had a clean with us?</h2>
-            <p class="lede">A quick Google review helps other people nearby find a cleaner they can trust.</p>
-          </div>
-          <a class="button button-primary" href="https://search.google.com/local/writereview?placeid=ChIJPeZVpR4NGKkREAzi_I_GBns" target="_blank" rel="noopener">Leave us a Google review</a>
-        </div>
-        <!-- TODO: embed real Google reviews here once we have 5 or more. Never add made-up reviews or ratings. -->
-      </section>
 
       <section id="our-work" class="section wrapper reveal">
         <div class="section-heading centered">
@@ -469,6 +466,36 @@
             <figcaption>Wooden blind</figcaption>
           </figure>
         </div>
+      </section>
+
+<section id="reviews" class="section wrapper reveal">
+        <div class="section-heading centered">
+          <p class="eyebrow">Reviews</p>
+          <h2>What our customers say.</h2>
+          <p class="rating-summary"><span class="stars" aria-hidden="true">★★★★★</span> <span><strong><span data-review="rating">5.0</span> on Google</strong> · <span data-review="count">5</span> reviews</span></p>
+        </div>
+        <div class="review-grid">
+          <figure class="review-card">
+            <p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote><p>“Amazing service, caught the cleaner on my way out and she was so nice and came with amazing energy and i came home to my place looking amazingly clean and literally smelling fresh. Will definitely be reusing this company again”</p></blockquote>
+            <figcaption>Google review</figcaption>
+          </figure>
+          <figure class="review-card">
+            <p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote><p>“Hired Swift Turnover to clean my offices last week and was very satisfied with the quality of cleaning and pleasant interactions when dealing with Sabir. Lovely team and great company, would highly recommend!”</p></blockquote>
+            <figcaption>Google review</figcaption>
+          </figure>
+          <figure class="review-card">
+            <p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote><p>“Great attention to detail. Apartment was looking sparkling clean after. Very professional and flexible with scheduling.”</p></blockquote>
+            <figcaption>Google review</figcaption>
+          </figure>
+        </div>
+        <div class="reviews-cta">
+          <a class="button button-secondary" href="https://search.google.com/local/writereview?placeid=ChIJPeZVpR4NGKkREAzi_I_GBns" target="_blank" rel="noopener">Leave us a Google review</a>
+        </div>
+        <!-- Reviews are copied word for word from Google, without names. Only add real ones.
+             Update the rating and count in /assets/js/reviews.js, then run node tools/sync-prices.mjs. -->
       </section>
 
       <section class="section wrapper reveal">
@@ -550,6 +577,7 @@
     </nav>
 
     <script src="/assets/js/prices.js"></script>
+    <script src="/assets/js/reviews.js"></script>
     <script src="/assets/js/main.js"></script>
     <script src="/assets/js/checker.js"></script>
     <script src="/assets/js/booking.js"></script>
