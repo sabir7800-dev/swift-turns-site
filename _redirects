@@ -7,3 +7,7 @@ http://swiftturns.co.uk/*   https://swiftturnoverltd.co.uk/:splat  301!
 # Browsers and iOS ask for these at the site root
 /apple-touch-icon.png              /assets/images/icons/apple-touch-icon.png  200
 /apple-touch-icon-precomposed.png  /assets/images/icons/apple-touch-icon.png  200
+
+# Test address -> real domain. Uncomment ONLY after https://swiftturnoverltd.co.uk is live on this
+# Netlify site (Domain management shows it with HTTPS), or the test link will break.
+# https://majestic-choux-a03720.netlify.app/*  https://swiftturnoverltd.co.uk/:splat  301!
