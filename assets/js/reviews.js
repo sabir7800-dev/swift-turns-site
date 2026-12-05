@@ -5,6 +5,9 @@
 window.SWIFT_REVIEWS = {
   rating: 5.0,
   count: 5,
+  // The count is always sent to Google in the hidden structured data. To show it to visitors
+  // as well ("5.0 on Google · 5 reviews"), change this to true.
+  showCount: false,
   writeReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJPeZVpR4NGKkREAzi_I_GBns',
 };
 
@@ -16,6 +19,9 @@ window.SWIFT_REVIEWS.resolve = function (key) {
 };
 
 if (typeof document !== 'undefined') {
+  document.querySelectorAll('[data-review-count]').forEach((el) => {
+    el.hidden = !window.SWIFT_REVIEWS.showCount;
+  });
   document.querySelectorAll('[data-review]').forEach((el) => {
     const value = window.SWIFT_REVIEWS.resolve(el.dataset.review);
     if (value !== undefined) el.textContent = value;

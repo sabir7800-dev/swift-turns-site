@@ -17,6 +17,8 @@
     <script src="/assets/js/consent.js"></script>
     <!-- TODO: Google tag. Paste your tag ID into /assets/js/tracking.js (GOOGLE_TAG_ID); no code needed here. -->
     <script src="/assets/js/tracking.js" defer></script>
+    <script src="/assets/js/reviews.js" defer></script>
+    <script src="/assets/js/booking.js" defer></script>
     <link rel="stylesheet" href="/assets/css/styles.css" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icons/favicon-32.png" />
@@ -222,13 +224,13 @@
             <li><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#refresh"></use></svg> Free re-clean within 24h</li>
             <li><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#clock"></use></svg> Same-week start</li>
           </ul>
-          <a class="rating-badge" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span> <span><strong><span data-review="rating">5.0</span> on Google</strong> · <span data-review="count">5</span> reviews</span></a>
+          <a class="rating-badge" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span> <span><strong><span data-review="rating">5.0</span> on Google</strong><span class="review-count" data-review-count hidden> · <span data-review="count">5</span> reviews</span></span></a>
           <p class="landing-offer"><strong>New Airbnb hosts and agencies:</strong> your first 3 turnovers at the 1-bed price.</p>
         </div>
 
         <div class="hero-booking">
           <div class="booking-card" id="book">
-            <div class="booking-progress" hidden>
+            <div class="booking-progress">
               <p class="booking-progress-label" aria-live="polite">Step <span data-step-number>1</span> of 3</p>
               <div class="booking-progress-bar" aria-hidden="true"><span></span></div>
             </div>
@@ -468,7 +470,7 @@
         <div class="section-heading centered">
           <p class="eyebrow">Reviews</p>
           <h2>What our customers say.</h2>
-          <p class="rating-summary"><span class="stars" aria-hidden="true">★★★★★</span> <span><strong><span data-review="rating">5.0</span> on Google</strong> · <span data-review="count">5</span> reviews</span></p>
+          <p class="rating-summary"><span class="stars" aria-hidden="true">★★★★★</span> <span><strong><span data-review="rating">5.0</span> on Google</strong><span class="review-count" data-review-count hidden> · <span data-review="count">5</span> reviews</span></span></p>
         </div>
         <div class="review-grid review-grid-4">
           <figure class="review-card">
@@ -574,9 +576,7 @@
     </nav>
 
     <script src="/assets/js/prices.js"></script>
-    <script src="/assets/js/reviews.js"></script>
     <script src="/assets/js/main.js"></script>
     <script src="/assets/js/checker.js"></script>
-    <script src="/assets/js/booking.js"></script>
   </body>
 </html>

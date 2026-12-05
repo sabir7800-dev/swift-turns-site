@@ -128,6 +128,9 @@ for (const file of htmlFiles(root)) {
     return `${open}${value}${close}`;
   });
 
+  // Visitors only see the review count when reviews.js has showCount: true.
+  html = html.replace(/data-review-count(?: hidden)?>/g, reviews.showCount ? 'data-review-count>' : 'data-review-count hidden>');
+
   const service = html.match(/<body[^>]*data-service="([^"]+)"/)?.[1];
   if (service) {
     const from = prices.resolve(`from:${service}`);

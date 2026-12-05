@@ -430,8 +430,8 @@
     if (dateInput) dateInput.min = earliestDate();
     if (summary) summary.hidden = step === 1;
     if (step > 1) renderSummary();
+    card?.classList.add('flow-ready');
     if (progress) {
-      progress.hidden = false;
       progress.querySelector('[data-step-number]').textContent = step;
       progress.querySelector('.booking-progress-bar span').style.width = `${(step / 3) * 100}%`;
     }

@@ -2642,3 +2642,50 @@ html:not(.js) .booking-nav [data-go] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* With JavaScript on, the booking card opens at step 1 straight away: the form steps never
+   flash on screen first (which made the page jump), and the progress bar is there from the start. */
+html:not(.js) .booking-progress {
+  display: none;
+}
+
+html.js .booking-card:not(.flow-ready) .quote-form {
+  display: none;
+}
+
+/* Space for the price checker while it loads, so nothing below it jumps (heights measured). */
+html.js .booking-card:not(.flow-ready) .checker-ui {
+  min-height: 556px;
+}
+
+html.js .booking-card:not(.flow-ready) [data-locked][data-service="turnover"] .checker-ui {
+  min-height: 483px;
+}
+
+html.js .booking-card:not(.flow-ready) [data-locked][data-service="endOfTenancy"] .checker-ui,
+html.js .booking-card:not(.flow-ready) [data-locked][data-service="deep"] .checker-ui {
+  min-height: 537px;
+}
+
+html.js .booking-card:not(.flow-ready) [data-locked][data-service="regular"] .checker-ui {
+  min-height: 704px;
+}
+
+@media (max-width: 640px) {
+  html.js .booking-card:not(.flow-ready) .checker-ui {
+    min-height: 692px;
+  }
+
+  html.js .booking-card:not(.flow-ready) [data-locked][data-service="turnover"] .checker-ui {
+    min-height: 370px;
+  }
+
+  html.js .booking-card:not(.flow-ready) [data-locked][data-service="endOfTenancy"] .checker-ui,
+  html.js .booking-card:not(.flow-ready) [data-locked][data-service="deep"] .checker-ui {
+    min-height: 420px;
+  }
+
+  html.js .booking-card:not(.flow-ready) [data-locked][data-service="regular"] .checker-ui {
+    min-height: 576px;
+  }
+}
