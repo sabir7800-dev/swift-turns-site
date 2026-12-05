@@ -219,11 +219,16 @@
 
         <div class="hero-booking">
           <div class="booking-card" id="book">
+            <div class="booking-progress" hidden>
+              <p class="booking-progress-label" aria-live="polite">Step <span data-step-number>1</span> of 3</p>
+              <div class="booking-progress-bar" aria-hidden="true"><span></span></div>
+            </div>
+
             <div class="checker" data-checker data-service="regular" data-locked>
-              <p class="booking-card-title">Get your price</p>
+              <p class="booking-card-title">Your clean</p>
               <div class="checker-ui">
                 <noscript>
-                  <p>See our prices <a href="/#pricing">here</a>, then send the form below or message us on WhatsApp.</p>
+                  <p>See our prices <a href="/#pricing">on the home page</a>, then fill in the form below or message us on WhatsApp.</p>
                 </noscript>
               </div>
               <a class="button button-whatsapp checker-whatsapp" href="https://wa.me/447498906097" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#whatsapp"></use></svg> Or chat on WhatsApp</a>
@@ -242,54 +247,96 @@
               <input type="hidden" name="extras" value="" />
               <input type="hidden" name="price-shown" value="" />
               <input type="hidden" name="landing-page" value="" />
+              <input type="hidden" name="booking-ref" value="" />
+              <input type="hidden" name="gclid" value="" />
+              <input type="hidden" name="utm_source" value="" />
+              <input type="hidden" name="utm_medium" value="" />
+              <input type="hidden" name="utm_campaign" value="" />
+              <input type="hidden" name="utm_term" value="" />
 
-              <p class="booking-form-title">Book this clean</p>
+              <div class="booking-summary" hidden aria-live="polite"></div>
 
-              <div class="form-row">
+              <fieldset class="booking-step" data-step="2">
+                <legend class="booking-form-title" tabindex="-1">Pick a date</legend>
                 <label>
-                  Postcode
-                  <input type="text" name="postcode" autocomplete="postal-code" required />
+                  Date
+                  <input type="date" name="preferred-date" required />
                 </label>
-                <label>
-                  Phone
-                  <input type="tel" name="phone" autocomplete="tel" required />
-                </label>
-              </div>
+                <p class="field-error" data-error="preferred-date" hidden></p>
+                <fieldset class="slot-choice">
+                  <legend>Time</legend>
+                  <div class="chips chips-slots">
+                    <label class="chip"><input type="radio" name="preferred-time" value="Morning (8–12)" required /><span>Morning<small>8–12</small></span></label>
+                    <label class="chip"><input type="radio" name="preferred-time" value="Afternoon (12–4)" /><span>Afternoon<small>12–4</small></span></label>
+                    <label class="chip"><input type="radio" name="preferred-time" value="Flexible" /><span>Flexible<small>any time</small></span></label>
+                  </div>
+                </fieldset>
+                <p class="field-error" data-error="preferred-time" hidden></p>
+                <div class="booking-nav">
+                  <button type="button" class="button button-secondary" data-go="1">Back</button>
+                  <button type="button" class="button button-primary" data-go="3">Almost done</button>
+                </div>
+              </fieldset>
 
-              <div class="form-row">
+              <fieldset class="booking-step" data-step="3">
+                <legend class="booking-form-title" tabindex="-1">Your details</legend>
+                <div class="form-row">
+                  <label>
+                    Postcode
+                    <input type="text" name="postcode" autocomplete="postal-code" required />
+                  </label>
+                  <label>
+                    Phone
+                    <input type="tel" name="phone" autocomplete="tel" required />
+                  </label>
+                </div>
+                <p class="field-error" data-error="postcode" hidden></p>
+                <p class="field-error" data-error="phone" hidden></p>
+
                 <label>
                   <span>Email <span class="optional">(optional)</span></span>
                   <input type="email" name="email" autocomplete="email" />
                 </label>
+                <p class="field-error" data-error="email" hidden></p>
+
                 <label>
-                  <span>Preferred date <span class="optional">(optional)</span></span>
-                  <input type="date" name="preferred-date" />
+                  <span>How did you hear about us? <span class="optional">(optional)</span></span>
+                  <select name="heard-about-us">
+                    <option value="">Choose...</option>
+                    <option>Google search</option>
+                    <option>Google ad</option>
+                    <option>Google Maps</option>
+                    <option>Facebook or Instagram</option>
+                    <option>Recommendation</option>
+                    <option>Flyer or business card</option>
+                    <option>Other</option>
+                  </select>
                 </label>
-              </div>
 
-              <label>
-                <span>How did you hear about us? <span class="optional">(optional)</span></span>
-                <select name="heard-about-us">
-                  <option value="">Choose...</option>
-                  <option>Google search</option>
-                  <option>Google ad</option>
-                  <option>Google Maps</option>
-                  <option>Facebook or Instagram</option>
-                  <option>Recommendation</option>
-                  <option>Flyer or business card</option>
-                  <option>Other</option>
-                </select>
-              </label>
+                <label class="consent">
+                  <input type="checkbox" name="privacy-consent" value="Agreed" required />
+                  <span>I agree to Swift Turnover Ltd using these details to reply to my booking request, as set out in the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span>
+                </label>
+                <p class="field-error" data-error="privacy-consent" hidden></p>
 
-              <label class="consent">
-                <input type="checkbox" name="privacy-consent" value="Agreed" required />
-                <span>I agree to Swift Turnover Ltd using these details to reply to my booking request, as set out in the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span>
-              </label>
+                <div class="booking-reassure">
+                  <figure class="mini-review">
+                    <p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+                    <blockquote>“Great attention to detail. Apartment was looking sparkling clean after. Very professional and flexible with scheduling.”</blockquote>
+                    <figcaption>Google review</figcaption>
+                  </figure>
+                  <p class="booking-reassure-line">DBS-checked · Photo report after every clean</p>
+                  <p class="booking-reassure-line">Not happy? Tell us within 24 hours and we'll re-clean free.</p>
+                </div>
 
-              <div data-netlify-recaptcha="true"></div>
+                <div data-netlify-recaptcha="true"></div>
 
-              <button type="submit" class="button button-primary">Book this clean</button>
-              <p class="form-note">We'll WhatsApp you within 15 minutes (8am–8pm) to confirm your slot.</p>
+                <div class="booking-nav">
+                  <button type="button" class="button button-secondary" data-go="2">Back</button>
+                  <button type="submit" class="button button-primary">Request booking</button>
+                </div>
+                <p class="form-note">We'll WhatsApp you within 15 minutes (8am–8pm) to confirm your slot.</p>
+              </fieldset>
             </form>
           </div>
         </div>
@@ -505,5 +552,6 @@
     <script src="/assets/js/prices.js"></script>
     <script src="/assets/js/main.js"></script>
     <script src="/assets/js/checker.js"></script>
+    <script src="/assets/js/booking.js"></script>
   </body>
 </html>

@@ -71,7 +71,7 @@ if (mobileBar) {
       });
       update();
     });
-    document.querySelectorAll('form').forEach((form) => formObserver.observe(form));
+    document.querySelectorAll('.booking-card, form').forEach((el) => formObserver.observe(el));
   }
 
   document.addEventListener('focusin', (event) => {

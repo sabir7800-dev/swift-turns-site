@@ -64,6 +64,15 @@ reCAPTCHA). Hidden fields carry the service, property size (bedrooms), bathrooms
 **Forms** in Netlify; email alerts are in Forms → Settings & usage → Form notifications. Keep the
 fields identical on every page, or Netlify may drop the ones it didn't detect.
 
+The booking card is a 3-step flow (your clean → pick a date → your details) on that one form;
+without JavaScript it shows as one long form. On sending, `checker.js` adds a booking reference
+(e.g. ST-4821) and `booking.js` adds any `gclid` / `utm_*` values from the ad link. The thank-you
+page shows the visitor's choices and, once set up, a £20 deposit button.
+
+**Stripe deposit:** paste your Payment Link into `STRIPE_DEPOSIT_LINK` at the top of
+`assets/js/booking.js`, and in Stripe set the link's confirmation to redirect to
+https://swiftturnoverltd.co.uk/booking-confirmed.html. The button stays hidden until then.
+
 Run `node tools/check-forms.mjs` before deploying: it fails if any page's form is missing a Netlify
 attribute or the hidden `form-name` field, or if the pages' field names differ.
 

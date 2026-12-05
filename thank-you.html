@@ -49,14 +49,20 @@
 
     <main>
       <section class="section wrapper">
-        <div class="confirm-panel reveal visible">
-          <div class="confirm-icon">✓</div>
-          <p class="eyebrow">Booking request received</p>
-          <h1>Thanks, we'll WhatsApp you within 15 minutes to confirm your slot (8am–8pm).</h1>
-          <p class="lede">
-            Your request has come through with the service and price you chose. If you'd rather not wait,
-            message us now.
-          </p>
+        <div class="confirm-panel">
+          <div class="confirm-icon" aria-hidden="true">✓</div>
+          <h1>Booking request received — we'll WhatsApp you within 15 minutes (8am–8pm) to confirm your slot.</h1>
+
+          <div class="booking-recap" data-booking-summary hidden>
+            <h2>Your booking request</h2>
+            <dl></dl>
+          </div>
+
+          <div class="deposit" data-deposit hidden>
+            <a class="button button-primary large" href="/terms.html#deposit">Secure your slot with a £20 deposit</a>
+            <p class="deposit-note">Your £20 is taken off your first clean. Fully refundable if you cancel in line with our <a href="/terms.html#deposit">cancellation terms</a>.</p>
+            <p class="deposit-alt">Prefer not to pay now? No problem — we'll confirm your slot by WhatsApp.</p>
+          </div>
 
           <div class="confirm-trust">
             <span>DBS-checked</span>
@@ -65,7 +71,7 @@
           </div>
 
           <div class="cta-row">
-            <a class="button button-primary" href="https://wa.me/447498906097" target="_blank" rel="noopener">Chat on WhatsApp now</a>
+            <a class="button button-secondary" href="https://wa.me/447498906097" target="_blank" rel="noopener">Chat on WhatsApp now</a>
             <a class="button button-secondary" href="/">Back to homepage</a>
           </div>
 
@@ -99,5 +105,6 @@
     </nav>
 
     <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/booking.js"></script>
   </body>
 </html>

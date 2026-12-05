@@ -1,6 +1,8 @@
 # Content-Security-Policy allows only: our own files; the Google tag and Google Ads conversion and
 # phone-call tracking (googletagmanager, googleadservices, doubleclick, google.com/.co.uk, gstatic);
 # and Netlify's reCAPTCHA on the booking form (google.com/recaptcha, gstatic, recaptcha.google.com).
+# The Stripe deposit is a plain link to https://buy.stripe.com (no Stripe scripts), and ordinary links
+# aren't limited by this policy, so nothing extra is needed for it.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

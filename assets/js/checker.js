@@ -232,9 +232,7 @@
         <ul class="checker-includes">
           ${current.includes.map((item) => `<li>${item}</li>`).join('')}
         </ul>
-        <button type="button" class="button button-primary checker-book" data-action="book">
-          ${isQuote ? 'Get a fixed quote' : 'Book this clean'}
-        </button>
+        <button type="button" class="button button-primary checker-book" data-action="book">Choose a date</button>
       </div>`;
 
     fillForm(result);
@@ -322,38 +320,187 @@
       render();
       ui.querySelector('[name="checker-service"]:checked')?.focus();
     } else if (button.dataset.action === 'book') {
-      if (!form) return;
-      form.hidden = false;
-      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      form.querySelector('input:not([type="hidden"]):not([name="bot-field"])')?.focus({ preventScroll: true });
+      goTo(2);
     }
   });
 
-  // "Book this clean" buttons elsewhere on the page pre-select their service in the checker.
-  document.querySelectorAll('a[data-service]').forEach((link) => {
+  // ---- Booking steps: 1 "Your clean" (the checker), 2 "Pick a date", 3 "Your details". ----
+  // One Netlify form. Without JavaScript every step shows, as one long form.
+  const card = root.closest('.booking-card');
+  const progress = card?.querySelector('.booking-progress');
+  const summary = form?.querySelector('.booking-summary');
+  const dateInput = form?.elements['preferred-date'];
+  let step = 1;
+
+  const pad = (n) => String(n).padStart(2, '0');
+  const isoDate = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  const today = () => isoDate(new Date());
+  const tomorrow = () => isoDate(new Date(Date.now() + 24 * 60 * 60 * 1000));
+  // Same-day is only possible when the same-day option (+20%) is ticked in step 1.
+  const sameDay = () => state.extras.has('sameDay');
+  const earliestDate = () => (sameDay() ? today() : tomorrow());
+  const niceDate = (value) =>
+    value ? new Date(`${value}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
+
+  const escapeHtml = (text) => String(text).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+
+  const choices = () => {
+    const current = service();
+    const parts = [current.name];
+    if (['size', 'tiered'].includes(current.pricing) && state.size) parts.push(SIZE_LABELS[state.size]);
+    if (current.plans) parts.push(plan().label);
+    return parts.join(' · ');
+  };
+
+  const renderSummary = () => {
+    if (!summary) return;
+    const result = calculate();
+    const slot = form.querySelector('[name="preferred-time"]:checked')?.value;
+    const when = step === 3 && dateInput.value ? `<p>${escapeHtml(niceDate(dateInput.value))}${slot ? ` · ${escapeHtml(slot)}` : ''}</p>` : '';
+    summary.innerHTML = `
+      <div>
+        <p class="booking-summary-service">${escapeHtml(choices())}</p>
+        <p class="booking-summary-price"><strong>${escapeHtml(result.headline)}</strong> ${escapeHtml(result.unit)}</p>
+        ${when}
+      </div>
+      <button type="button" class="link-button" data-go="1">Change</button>`;
+  };
+
+  const showError = (name, message) => {
+    const box = form.querySelector(`[data-error="${name}"]`);
+    const fields = form.querySelectorAll(`[name="${name}"]`);
+    if (box) {
+      box.id = box.id || `error-${name}`;
+      box.textContent = message || '';
+      box.hidden = !message;
+    }
+    fields.forEach((field) => {
+      if (message) {
+        field.setAttribute('aria-invalid', 'true');
+        if (box) field.setAttribute('aria-describedby', box.id);
+      } else {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+      }
+    });
+    return !message;
+  };
+
+  const validate = (which) => {
+    const errors = [];
+    const check = (name, message) => {
+      if (!showError(name, message)) errors.push(name);
+    };
+    if (which === 2) {
+      const value = dateInput.value;
+      check(
+        'preferred-date',
+        !value
+          ? 'Please pick a date.'
+          : value < today()
+            ? 'Please pick a date from today onwards.'
+            : value < earliestDate()
+              ? service().extras.includes('sameDay')
+                ? 'For a clean today, go back and tick "Same-day booking (+20%)", or pick another date.'
+                : 'Please pick a date from tomorrow onwards.'
+              : ''
+      );
+      check('preferred-time', form.querySelector('[name="preferred-time"]:checked') ? '' : 'Please choose a time.');
+    }
+    if (which === 3) {
+      const phoneDigits = form.elements.phone.value.replace(/\D/g, '');
+      check('postcode', form.elements.postcode.value.trim().length >= 2 ? '' : 'Please enter your postcode.');
+      check('phone', phoneDigits.length >= 10 ? '' : 'Please enter a phone number we can WhatsApp or call.');
+      check('email', form.elements.email.checkValidity() ? '' : 'Please check your email address, or leave it blank.');
+      check('privacy-consent', form.elements['privacy-consent'].checked ? '' : 'Please tick the box so we can reply to you.');
+    }
+    if (errors.length) form.querySelector(`[name="${errors[0]}"]`)?.focus();
+    return !errors.length;
+  };
+
+  const goTo = (next, { scroll = true } = {}) => {
+    if (!form) return;
+    if (next > step && step >= 2 && !validate(step)) return;
+    step = next;
+    root.hidden = step !== 1;
+    form.hidden = step === 1;
+    form.querySelectorAll('.booking-step').forEach((fieldset) => {
+      fieldset.hidden = Number(fieldset.dataset.step) !== step;
+    });
+    if (dateInput) dateInput.min = earliestDate();
+    if (summary) summary.hidden = step === 1;
+    if (step > 1) renderSummary();
+    if (progress) {
+      progress.hidden = false;
+      progress.querySelector('[data-step-number]').textContent = step;
+      progress.querySelector('.booking-progress-bar span').style.width = `${(step / 3) * 100}%`;
+    }
+    if (!scroll) return;
+    card.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    const focusTarget = step === 1 ? ui.querySelector('input:checked, button') : form.querySelector(`.booking-step[data-step="${step}"] legend`);
+    focusTarget?.focus({ preventScroll: true });
+  };
+
+  form?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-go]');
+    if (button) goTo(Number(button.dataset.go));
+  });
+  form?.addEventListener('change', (event) => {
+    if (event.target.name === 'preferred-date' || event.target.name === 'preferred-time') {
+      showError(event.target.name, '');
+      renderSummary();
+    }
+  });
+
+  // Every "Get your price" / "Book this clean" link opens the flow at step 1, with its service picked.
+  document.querySelectorAll('a[href="#book"], a[href="/#book"]').forEach((link) => {
     link.addEventListener('click', () => {
-      if (!prices.services[link.dataset.service] || link.dataset.service === state.service) return;
-      state.service = link.dataset.service;
-      resetForService();
-      render();
+      if (link.dataset.service && prices.services[link.dataset.service] && link.dataset.service !== state.service) {
+        state.service = link.dataset.service;
+        resetForService();
+        render();
+      }
+      goTo(1, { scroll: false });
     });
   });
 
   // The form posts natively to Netlify (no fetch), so Netlify's honeypot and reCAPTCHA work as normal.
-  // Just before it goes, refresh the hidden fields and leave a flag for the thank-you page, which
-  // Netlify only shows once it has accepted the submission. tracking.js counts the conversion there.
+  // Just before it goes: check step 3, refresh the hidden fields, add a booking reference, and leave
+  // the choices and a flag for the thank-you page, which Netlify only shows once it has accepted the
+  // submission. tracking.js counts the conversion there; booking.js shows the summary.
   if (form) {
-    form.addEventListener('submit', () => {
-      fillForm(calculate());
+    form.noValidate = true;
+    form.addEventListener('submit', (event) => {
+      if (!validate(2)) {
+        event.preventDefault();
+        goTo(2);
+        return;
+      }
+      if (!validate(3)) {
+        event.preventDefault();
+        return;
+      }
+      const result = calculate();
+      fillForm(result);
+      const ref = `ST-${Math.floor(1000 + Math.random() * 9000)}`;
+      form.elements['booking-ref'].value = ref;
       try {
+        sessionStorage.setItem('swift-booking', JSON.stringify({
+          ref,
+          service: choices(),
+          price: `${result.headline} ${result.unit}`.trim(),
+          date: niceDate(dateInput.value),
+          slot: form.querySelector('[name="preferred-time"]:checked')?.value || '',
+          email: form.elements.email.value.trim(),
+        }));
         sessionStorage.setItem('swift-form-submitted', String(Date.now()));
       } catch (error) {
-        // Storage blocked: the booking still sends, it just isn't counted as an ad conversion.
+        // Storage blocked: the booking still sends; the thank-you page just can't show the summary.
       }
     });
   }
 
-  if (form) form.hidden = true;
   resetForService();
   render();
+  goTo(1, { scroll: false });
 })();
