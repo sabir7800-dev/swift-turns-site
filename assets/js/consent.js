@@ -5,6 +5,9 @@
 // add its script above this one in every page's <head> and delete the banner part of this file
 // (everything after the gtag('consent', 'default', ...) call).
 
+// Lets the CSS know JavaScript is running (used by the mobile menu), set before the page paints.
+document.documentElement.classList.add('js');
+
 window.dataLayer = window.dataLayer || [];
 function gtag() {
   window.dataLayer.push(arguments);
@@ -74,8 +77,8 @@ gtag('set', 'url_passthrough', true);
     banner.setAttribute('aria-label', 'Cookie choices');
     banner.innerHTML = `
       <p>
-        We'd like to use cookies to see which of our Google ads bring in bookings. They stay off unless you accept.
-        <a href="/privacy.html#cookies">Read more</a>
+        Can we use cookies to see which of our Google ads bring in bookings? They stay off unless you accept.
+        <a href="/privacy.html#cookies">Cookie details</a>
       </p>
       <div class="cookie-banner-actions">
         <button type="button" class="button button-secondary" data-consent="denied">Reject</button>

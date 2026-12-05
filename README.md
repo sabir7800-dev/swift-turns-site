@@ -84,4 +84,6 @@ the form are passed for enhanced conversions.
 ## Landing pages
 
 The four landing pages share one layout (minimal header, price checker pre-set to the service).
-If you change the shared parts (header, footer, booking form), change all four plus the home page.
+Every page shares the same footer and sticky mobile bar (Get price · WhatsApp · Call); the home,
+about, legal and thank-you pages share the full header with the mobile menu. If you change a
+shared part (header, footer, mobile bar, booking form), change it on every page.

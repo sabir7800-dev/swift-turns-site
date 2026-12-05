@@ -192,7 +192,7 @@
   <body class="landing" data-service="endOfTenancy">
     <header class="topbar topbar-minimal wrapper">
       <a class="brand" aria-label="Swift Turnover Ltd home" href="/">
-        <img src="/assets/images/swift-logo.webp" alt="Swift Turnover Ltd logo" class="brand-icon" width="40" height="44" />
+        <img src="/assets/images/swift-logo.webp" alt="" class="brand-icon" width="40" height="44" />
         <div class="brand-copy">
           <strong>Swift Turnover Ltd</strong>
           <span>Property care &amp; cleaning</span>
@@ -209,12 +209,12 @@
         <div class="landing-copy">
           <h1>End of Tenancy Cleaning in Haringey &amp; Brent from £<span data-price="from:endOfTenancy">160</span></h1>
           <p class="lede">A full move-out clean, with the oven, fridge and inside cupboards cleaned, ready for the check-out inspection.</p>
-          <ul class="landing-trust" aria-label="Why book with us">
-            <li>DBS-checked cleaners</li>
-            <li>Photo report after every clean</li>
-            <li>Registered UK company</li>
+          <ul class="trust-row" aria-label="Why book with us">
+            <li><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#shield"></use></svg> DBS-checked</li>
+            <li><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#camera"></use></svg> Photo report after every clean</li>
+            <li><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#refresh"></use></svg> Free re-clean within 24h</li>
+            <li><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#clock"></use></svg> Same-week start</li>
           </ul>
-          <!-- TODO: Google rating badge. Add only once real Google reviews exist (e.g. "4.9 on Google, 23 reviews"). -->
         </div>
 
         <div class="hero-booking">
@@ -353,7 +353,17 @@
         </div>
       </section>
 
-      <!-- TODO: embed real Google reviews once we have 5+ -->
+      <section id="reviews" class="section wrapper reveal">
+        <div class="reviews-panel">
+          <div>
+            <p class="eyebrow">Reviews</p>
+            <h2>Had a clean with us?</h2>
+            <p class="lede">A quick Google review helps other people nearby find a cleaner they can trust.</p>
+          </div>
+          <a class="button button-primary" href="https://search.google.com/local/writereview?placeid=ChIJPeZVpR4NGKkREAzi_I_GBns" target="_blank" rel="noopener">Leave us a Google review</a>
+        </div>
+        <!-- TODO: embed real Google reviews here once we have 5 or more. Never add made-up reviews or ratings. -->
+      </section>
 
       <section id="our-work" class="section wrapper reveal">
         <div class="section-heading centered">
@@ -451,7 +461,7 @@
       <section class="section wrapper reveal">
         <div class="final-cta">
           <h2>Hand back the keys with confidence.</h2>
-          <p>North &amp; North West London, based in Haringey and Brent. Same-week availability. Same-day turnovers on request.</p>
+          <p>North &amp; North West London, based in Haringey and Brent.</p>
           <div class="cta-row">
             <a class="button button-primary large" href="#book">Get your price</a>
             <a class="button button-whatsapp large" href="https://wa.me/447498906097" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#whatsapp"></use></svg> Chat on WhatsApp</a>
@@ -478,6 +488,7 @@
     <nav class="mobile-bar" aria-label="Quick actions">
       <a class="button button-primary" href="#book">Get price</a>
       <a class="button button-whatsapp" href="https://wa.me/447498906097" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#whatsapp"></use></svg> WhatsApp</a>
+      <a class="button button-secondary" href="tel:03330540769"><svg class="i" aria-hidden="true"><use href="/assets/images/icons.svg#phone"></use></svg> Call</a>
     </nav>
 
     <script src="/assets/js/prices.js"></script>
