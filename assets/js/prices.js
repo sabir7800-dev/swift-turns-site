@@ -89,7 +89,8 @@ window.SWIFT_PRICES = {
       pricing: 'hourly',
       rate: 26,
       minHours: 3,
-      extras: ['fridge', 'windows', 'sameDay'],
+      // Same-day (+20%) is only offered for Airbnb turnovers, end of tenancy and deep cleans.
+      extras: ['fridge', 'windows'],
       includes: [
         'Kitchen and bathroom sanitising',
         'Living areas and bedrooms',
