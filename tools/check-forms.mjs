@@ -59,6 +59,12 @@ for (const file of htmlFiles(root)) {
     }
     if (!/^\s*<input type="hidden" name="form-name" value="quote-form"/.test(body)) fail(file, 'form-name must be the first thing inside the form');
     if (!/data-netlify-recaptcha="true"/.test(body)) fail(file, 'needs <div data-netlify-recaptcha="true"></div> inside the form');
+    // Hidden fields must start empty (value="") and be filled by checker.js / booking.js. Netlify stored
+    // bathrooms and landing-page blank while they had values baked into the HTML ("n/a", the page path),
+    // even though the browser sent the right values; every hidden field that starts empty arrives fine.
+    fields
+      .filter((field) => field.type === 'hidden' && field.name !== 'form-name' && field.value)
+      .forEach((field) => fail(file, `hidden field "${field.name}" has a value in the HTML ("${field.value}"); use value="" and set it in JavaScript`));
     // Radio buttons share one name, so count each name once.
     const names = [...new Set(fields.map((field) => field.name))].join(', ');
     if (names !== EXPECTED.join(', ')) fail(file, `fields should be exactly:\n    ${EXPECTED.join(', ')}\n    found: ${names}`);
