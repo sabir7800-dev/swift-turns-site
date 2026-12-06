@@ -236,6 +236,7 @@
       </div>`;
 
     fillForm(result);
+    updateWhatsApp();
   };
 
   const fillForm = (result) => {
@@ -452,9 +453,61 @@
     }
   });
 
+  // WhatsApp buttons (marked data-wa-prefill) carry a message built from what the visitor has
+  // chosen so far, updated as they go. Until they choose anything it's a plain quote request.
+  const WHATSAPP = 'https://wa.me/447498906097';
+  let touched = false;
+
+  const whatsappMessage = () => {
+    if (!touched) return "Hi Swift Turnover, I'd like a cleaning quote.";
+    const current = service();
+    const result = calculate();
+    const what = current.plans ? `${current.name}, ${plan().label.toLowerCase()}` : current.name;
+    const home = [];
+    if (['size', 'tiered'].includes(current.pricing) && state.size) {
+      home.push(state.size === 'studio' ? 'studio' : `${SIZE_LABELS[state.size].replace('-bed', '')} bed`);
+    }
+    if ((current.bathrooms || current.pricing === 'tiered') && result.type !== 'quote') {
+      home.push(`${state.bathrooms} ${state.bathrooms === 1 ? 'bathroom' : 'bathrooms'}`);
+    }
+    const parts = [`Hi Swift Turnover, I'd like to book: ${what}${home.length ? ` – ${home.join(', ')}` : ''}.`];
+    const slot = form?.querySelector('[name="preferred-time"]:checked')?.value || '';
+    const when = [dateInput?.value ? niceDate(dateInput.value) : '', slot].filter(Boolean).join(', ');
+    if (when) parts.push(`${when}.`);
+    if (result.type !== 'quote') {
+      parts.push(`Quoted price: ${result.headline.replace(/^From /, 'from ')}${result.unit ? ` ${result.unit}` : ''}.`);
+    }
+    const postcode = form?.elements.postcode?.value.trim().toUpperCase();
+    if (postcode) parts.push(`Postcode: ${postcode}.`);
+    parts.push('Is this available?');
+    return parts.join(' ');
+  };
+
+  const updateWhatsApp = () => {
+    const href = `${WHATSAPP}?text=${encodeURIComponent(whatsappMessage())}`;
+    document.querySelectorAll('a[data-wa-prefill]').forEach((link) => {
+      link.href = href;
+    });
+  };
+
+  // Any choice in the checker counts as "chosen something" (capture runs before the checker's own handlers).
+  root.addEventListener('change', () => { touched = true; }, true);
+  root.addEventListener('click', (event) => {
+    if (event.target.closest('button')) touched = true;
+  }, true);
+  form?.addEventListener('input', () => {
+    touched = true;
+    updateWhatsApp();
+  });
+  form?.addEventListener('change', () => {
+    touched = true;
+    updateWhatsApp();
+  });
+
   // Every "Get your price" / "Book this clean" link opens the flow at step 1, with its service picked.
   document.querySelectorAll('a[href="#book"], a[href="/#book"]').forEach((link) => {
     link.addEventListener('click', () => {
+      if (link.dataset.service && prices.services[link.dataset.service]) touched = true;
       if (link.dataset.service && prices.services[link.dataset.service] && link.dataset.service !== state.service) {
         state.service = link.dataset.service;
         resetForService();
@@ -503,4 +556,5 @@
   resetForService();
   render();
   goTo(1, { scroll: false });
+  updateWhatsApp();
 })();

@@ -70,11 +70,13 @@ const CONV_LABEL_PHONE_SNIPPET = 'XXXXXXXX';
     const link = event.target.closest('a[href]');
     if (!link) return;
     const href = link.getAttribute('href');
+    // Only the bare link is sent, never the pre-filled WhatsApp message (it can include a postcode).
+    const linkUrl = href.split('?')[0];
     if (href.startsWith('tel:')) {
-      window.swiftTrack('call_click', { link_url: href });
+      window.swiftTrack('call_click', { link_url: linkUrl });
       conversion(CONV_LABEL_CALL);
     } else if (href.includes('wa.me/')) {
-      window.swiftTrack('whatsapp_click', { link_url: href });
+      window.swiftTrack('whatsapp_click', { link_url: linkUrl });
       conversion(CONV_LABEL_WHATSAPP);
     }
   });
