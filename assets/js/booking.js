@@ -69,6 +69,12 @@ const STRIPE_DEPOSIT_LINK = 'https://buy.stripe.com/XXXXXXXX';
     summary.hidden = false;
   }
 
+  const greeting = document.querySelector('[data-greeting]');
+  if (booking?.firstName && greeting) {
+    greeting.textContent = `Thanks, ${booking.firstName.slice(0, 40)}.`;
+    greeting.hidden = false;
+  }
+
   const deposit = document.querySelector('[data-deposit]');
   const linkReady = /^https:\/\/buy\.stripe\.com\/(?!X+$)[\w-]+$/.test(STRIPE_DEPOSIT_LINK);
   if (deposit && linkReady) {

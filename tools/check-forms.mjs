@@ -22,7 +22,7 @@ const REQUIRED = {
 const EXPECTED = [
   'form-name', 'bot-field', 'service', 'property-size', 'bathrooms', 'frequency', 'hours', 'extras',
   'price-shown', 'landing-page', 'booking-ref', 'gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term',
-  'preferred-date', 'preferred-time', 'postcode', 'phone', 'email', 'heard-about-us', 'privacy-consent',
+  'preferred-date', 'preferred-time', 'first-name', 'postcode', 'phone', 'email', 'heard-about-us', 'privacy-consent',
 ];
 
 const htmlFiles = (dir) =>

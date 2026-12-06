@@ -2689,3 +2689,10 @@ html.js .booking-card:not(.flow-ready) [data-locked][data-service="regular"] .ch
     min-height: 576px;
   }
 }
+
+.confirm-greeting {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary);
+}

@@ -410,6 +410,7 @@
     }
     if (which === 3) {
       const phoneDigits = form.elements.phone.value.replace(/\D/g, '');
+      check('first-name', form.elements['first-name'].value.trim() ? '' : 'Please enter your first name.');
       check('postcode', form.elements.postcode.value.trim().length >= 2 ? '' : 'Please enter your postcode.');
       check('phone', phoneDigits.length >= 10 ? '' : 'Please enter a phone number we can WhatsApp or call.');
       check('email', form.elements.email.checkValidity() ? '' : 'Please check your email address, or leave it blank.');
@@ -540,6 +541,7 @@
       try {
         sessionStorage.setItem('swift-booking', JSON.stringify({
           ref,
+          firstName: form.elements['first-name'].value.trim(),
           service: choices(),
           price: `${result.headline} ${result.unit}`.trim(),
           date: niceDate(dateInput.value),
