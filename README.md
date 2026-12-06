@@ -1,7 +1,7 @@
 # Swift Turnover Ltd website
 
-Marketing site for Swift Turnover Ltd, a cleaning company covering North & North West London, based
-in Haringey and Brent (Airbnb turnovers, end of tenancy, deep cleans, regular cleaning and housekeepers).
+Marketing site for Swift Turnover Ltd, a cleaning company based in Haringey and also covering
+Islington, Barnet and Enfield (Airbnb turnovers, end of tenancy, deep cleans, regular cleaning and housekeepers).
 
 Live at https://swiftturnoverltd.co.uk/
 
