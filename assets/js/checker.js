@@ -250,12 +250,14 @@
     const hasSize = ['size', 'tiered'].includes(current.pricing);
     const hasBathrooms = (current.bathrooms || current.pricing === 'tiered') && result.type !== 'quote';
     set('property-size', hasSize ? SIZE_LABELS[state.size] : '');
-    set('bathrooms', hasBathrooms ? String(state.bathrooms) : '');
+    // Always filled: the number chosen, or n/a for services where we don't ask (e.g. Airbnb turnovers).
+    set('bathrooms', hasBathrooms ? String(state.bathrooms) : 'n/a');
     set('frequency', current.plans ? plan().label : '');
     set('hours', state.hours ? String(state.hours) : '');
     set('extras', [...state.extras].map((key) => prices.extras[key].label).join(', '));
     set('price-shown', result.label);
-    set('landing-page', window.location.pathname);
+    // The page the form was sent from, e.g. /regular-cleaning/ (ad keywords go in gclid / utm_* instead).
+    set('landing-page', window.location.pathname || form.elements['landing-page']?.defaultValue || '/');
   };
 
   // Tell tracking (if set up) which price was viewed, once per combination, after the visitor pauses.
