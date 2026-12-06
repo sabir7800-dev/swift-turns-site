@@ -2696,3 +2696,37 @@ html.js .booking-card:not(.flow-ready) [data-locked][data-service="regular"] .ch
   font-weight: 700;
   color: var(--primary);
 }
+
+/* Desktop robustness: menu items never wrap onto two lines, and form fields always fit the
+   card (browsers give inputs a default width that can be wider than half the card). */
+.nav a {
+  white-space: nowrap;
+}
+
+.quote-form input:not([type="checkbox"]):not([type="radio"]),
+.quote-form select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.form-row > *,
+.booking-step > * {
+  min-width: 0;
+}
+
+@media (min-width: 981px) and (max-width: 1240px) {
+  .topbar {
+    gap: 12px;
+  }
+
+  .nav {
+    gap: 16px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  .topbar-actions {
+    gap: 12px;
+  }
+}
