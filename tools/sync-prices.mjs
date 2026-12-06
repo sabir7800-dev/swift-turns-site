@@ -31,7 +31,7 @@ const htmlFiles = (dir) =>
 
 // LocalBusiness structured data for Google. The rating comes from reviews.js (real Google figures only).
 const SITE = 'https://swiftturnoverltd.co.uk';
-const AREAS = ['Haringey', 'Brent', 'Enfield', 'Barnet', 'Islington', 'Camden', 'Harrow', 'Ealing'];
+const AREAS = ['Haringey', 'Islington', 'Barnet', 'Enfield'];
 
 const priceSpec = (service) => {
   if (service.sizes) {
