@@ -9,11 +9,11 @@
 //   CONV_LABEL_PHONE_SNIPPET  label of the "Calls from website" (phone number snippet) conversion
 // A label looks like 'AbC-D_efG-h12_34-567'. Leave any you don't use as 'XXXXXXXX'.
 
-const GOOGLE_TAG_ID = 'AW-XXXXXXXXX';
-const CONV_LABEL_FORM = 'XXXXXXXX';
-const CONV_LABEL_CALL = 'XXXXXXXX';
-const CONV_LABEL_WHATSAPP = 'XXXXXXXX';
-const CONV_LABEL_PHONE_SNIPPET = 'XXXXXXXX';
+const GOOGLE_TAG_ID = 'AW-18618429922';
+const CONV_LABEL_FORM = 'r0PRCIyizMYdEOLj-q1F';
+const CONV_LABEL_CALL = 'XXXXXXXX'; // no website call-tap conversion: calls are counted by the phone snippet instead
+const CONV_LABEL_WHATSAPP = 'XLyUCI-izMYdEOLj-q1F';
+const CONV_LABEL_PHONE_SNIPPET = 'XGx8CMmjzMYdEOLj-q1F';
 
 (() => {
   // The number shown on the site. Google's phone snippet swaps it for a forwarding number for ad visitors.
